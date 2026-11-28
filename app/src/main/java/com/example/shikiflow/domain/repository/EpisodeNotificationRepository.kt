@@ -5,7 +5,7 @@ import com.example.shikiflow.domain.model.episode_notification.EpisodeNotificati
 import kotlin.time.Instant
 
 interface EpisodeNotificationRepository {
-    suspend fun saveEntry(episodeNotification: EpisodeNotification)
+    suspend fun saveEntry(episodeNotification: EpisodeNotification): Long
 
     suspend fun checkNotified(mediaId: Int, episode: Int, type: EpisodeNotificationType): Boolean
 

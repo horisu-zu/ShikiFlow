@@ -43,6 +43,9 @@ interface MediaTracksDao {
     """)
     suspend fun clearTracksByStatus(status: String, mediaType: MediaType, limit: Int)
 
+    @Query("DELETE FROM media_track")
+    suspend fun clearTracks()
+
     @Query("""
         DELETE FROM media_short
         WHERE id IN (
@@ -55,6 +58,9 @@ interface MediaTracksDao {
         )
     """)
     suspend fun clearItemsByStatus(status: String, mediaType: MediaType, limit: Int)
+
+    @Query("DELETE FROM media_short")
+    suspend fun clearItems()
 
     @Query("DELETE FROM media_track WHERE id = :entryId")
     suspend fun deleteTrack(entryId: Int)

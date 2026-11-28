@@ -62,7 +62,7 @@ object DateUtils {
 
         var target = LocalDateTime(
             date = nowLocal.date,
-            time = LocalTime(hour, minute, 0)
+            time = LocalTime(hour, minute)
         )
 
         if (nowLocal >= target) {

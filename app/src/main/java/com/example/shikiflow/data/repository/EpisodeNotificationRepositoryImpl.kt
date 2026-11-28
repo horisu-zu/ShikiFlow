@@ -14,9 +14,9 @@ class EpisodeNotificationRepositoryImpl @Inject constructor(
 
     private val notificationDao = appRoomDatabase.episodeNotificationsDao()
 
-    override suspend fun saveEntry(episodeNotification: EpisodeNotification) {
-        notificationDao.insert(episodeNotification.toEntity())
-    }
+    override suspend fun saveEntry(
+        episodeNotification: EpisodeNotification
+    ): Long = notificationDao.insert(episodeNotification.toEntity())
 
     override suspend fun checkNotified(
         mediaId: Int,

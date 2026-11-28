@@ -89,7 +89,9 @@ class MediaTracksRepositoryImpl @Inject constructor(
             }
 
             appRoomDatabase.withTransaction {
-                appRoomDatabase.clearAllTables()
+                mediaTracksDao.clearTracks()
+                mediaTracksDao.clearItems()
+
                 mediaTracksDao.insertTracks(tracks)
                 mediaTracksDao.insertItems(items)
             }

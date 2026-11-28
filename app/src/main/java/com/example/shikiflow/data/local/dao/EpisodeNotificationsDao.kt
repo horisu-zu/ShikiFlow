@@ -11,7 +11,7 @@ import kotlin.time.Instant
 @Dao
 interface EpisodeNotificationsDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insert(entity: EpisodeNotificationEntity)
+    suspend fun insert(entity: EpisodeNotificationEntity): Long
 
     @Query("""
         SELECT EXISTS
