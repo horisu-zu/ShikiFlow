@@ -238,7 +238,7 @@ private fun TopicCommentsSection(
                     val showInitPlaceholders = when (uiState.authType) {
                         null -> true
                         AuthType.ANILIST -> uiState.isLoadingThread
-                        else -> uiState.comments.isEmpty()
+                        else -> false
                     }
 
                     if (uiState.errorMessage != null && uiState.comments.isEmpty()) {
