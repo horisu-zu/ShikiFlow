@@ -14,11 +14,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.comment.EntityType
-import com.example.shikiflow.domain.model.media_details.MediaTitle.Companion.preferred
-import com.example.shikiflow.domain.model.media_details.PreferredTitleType
 import com.example.shikiflow.domain.model.notification.ActivityNotification
-import com.example.shikiflow.domain.model.notification.AiringNotification
 import com.example.shikiflow.domain.model.notification.FollowingNotification
+import com.example.shikiflow.domain.model.notification.FollowingRequestNotification
 import com.example.shikiflow.domain.model.notification.MediaDeletionNotification
 import com.example.shikiflow.domain.model.notification.MediaMergeNotification
 import com.example.shikiflow.domain.model.notification.MediaNotification
@@ -29,13 +27,11 @@ import com.example.shikiflow.domain.model.notification.SubmissionStatus
 import com.example.shikiflow.domain.model.notification.ThreadCommentNotification
 import com.example.shikiflow.domain.model.notification.ThreadNotification
 import com.example.shikiflow.domain.model.tracks.MediaType
-import com.example.shikiflow.presentation.screen.main.LocalTitleTypeController
 import com.example.shikiflow.utils.StringUtils.joinWithLast
 
 object NotificationMapper {
     fun NotificationType.displayValue(): Int {
         return when (this) {
-            NotificationType.AIRING -> R.string.notification_type_airing_label
             NotificationType.FOLLOWING -> R.string.notification_type_following_label
             NotificationType.ACTIVITY_MESSAGE -> R.string.notification_type_activity_message_label
             NotificationType.ACTIVITY_MENTION -> R.string.notification_type_activity_mention_label
@@ -55,12 +51,13 @@ object NotificationMapper {
             NotificationType.MEDIA_SUBMISSION_UPDATE -> R.string.notification_type_media_submission_update_label
             NotificationType.STAFF_SUBMISSION_UPDATE -> R.string.notification_type_staff_submission_update_label
             NotificationType.CHARACTER_SUBMISSION_UPDATE -> R.string.notification_type_character_submission_update_label
+            NotificationType.FOLLOW_REQUEST -> R.string.notification_type_follow_request_label
+            NotificationType.FOLLOW_REQUEST_ACCEPTED -> R.string.notification_type_follow_request_accepted_label
         }
     }
 
     fun NotificationType.description(): Int {
         return when (this) {
-            NotificationType.AIRING -> R.string.notification_type_airing_description
             NotificationType.FOLLOWING -> R.string.notification_type_following_description
             NotificationType.ACTIVITY_MESSAGE -> R.string.notification_type_activity_message_description
             NotificationType.ACTIVITY_MENTION -> R.string.notification_type_activity_mention_description
@@ -80,6 +77,8 @@ object NotificationMapper {
             NotificationType.MEDIA_SUBMISSION_UPDATE -> R.string.notification_type_media_submission_update_description
             NotificationType.STAFF_SUBMISSION_UPDATE -> R.string.notification_type_staff_submission_update_description
             NotificationType.CHARACTER_SUBMISSION_UPDATE -> R.string.notification_type_character_submission_update_description
+            NotificationType.FOLLOW_REQUEST -> R.string.notification_type_follow_request_description
+            NotificationType.FOLLOW_REQUEST_ACCEPTED -> R.string.notification_type_follow_request_accepted_description
         }
     }
 
@@ -93,7 +92,6 @@ object NotificationMapper {
 
     fun Notification.annotatedText(
         resources: Resources,
-        titleType: PreferredTitleType,
         linkStyle: SpanStyle = SpanStyle(),
         onEntityClick: (EntityType, Int) -> Unit = { _, _ -> }
     ): AnnotatedString {
@@ -101,26 +99,24 @@ object NotificationMapper {
 
         return buildAnnotatedString {
             when (notification) {
-                is AiringNotification -> {
-                    appendTemplate(
-                        template = resources.getString((R.string.notification_type_airing_text)),
-                        { append(notification.episodeNumber.toString()) },
-                        { link(notification.mediaTitle.preferred(titleType), linkStyle) { onEntityClick(EntityType.Anime, notification.mediaId) } }
-                    )
-                }
                 is FollowingNotification -> {
-                    appendTemplate(
-                        template = resources.getString((R.string.notification_type_following_text)),
-                        { link(notification.user.nickname, linkStyle) {
-                            onEntityClick(EntityType.User(notification.user), notification.user.id)
-                        } }
-                    )
+                    if (type == NotificationType.FOLLOWING || type == NotificationType.FOLLOW_REQUEST_ACCEPTED) {
+                        appendTemplate(
+                            template = when (type) {
+                                NotificationType.FOLLOWING -> resources.getString(R.string.notification_type_following_text)
+                                NotificationType.FOLLOW_REQUEST_ACCEPTED -> resources.getString(R.string.notification_type_follow_request_accepted_text)
+                            },
+                            { link(notification.user.nickname, linkStyle) {
+                                onEntityClick(EntityType.User(notification.user), notification.user.id)
+                            } }
+                        )
+                    }
                 }
                 is ActivityNotification -> {
                     when (type) {
                         NotificationType.ACTIVITY_MESSAGE -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_activity_message_text)),
+                                template = resources.getString(R.string.notification_type_activity_message_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -130,7 +126,7 @@ object NotificationMapper {
                         }
                         NotificationType.ACTIVITY_MENTION -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_activity_mention_text)),
+                                template = resources.getString(R.string.notification_type_activity_mention_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -140,7 +136,7 @@ object NotificationMapper {
                         }
                         NotificationType.ACTIVITY_REPLY -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_activity_reply_text)),
+                                template = resources.getString(R.string.notification_type_activity_reply_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -150,7 +146,7 @@ object NotificationMapper {
                         }
                         NotificationType.ACTIVITY_REPLY_SUBSCRIBED -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_activity_reply_subscribed_text)),
+                                template = resources.getString(R.string.notification_type_activity_reply_subscribed_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -160,7 +156,7 @@ object NotificationMapper {
                         }
                         NotificationType.ACTIVITY_LIKE -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_activity_like_text)),
+                                template = resources.getString(R.string.notification_type_activity_like_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -170,7 +166,7 @@ object NotificationMapper {
                         }
                         NotificationType.ACTIVITY_REPLY_LIKE -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_activity_reply_like_text)),
+                                template = resources.getString(R.string.notification_type_activity_reply_like_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -178,14 +174,14 @@ object NotificationMapper {
                                 } }
                             )
                         }
-                        else -> append(resources.getString((R.string.common_ok)))
+                        else -> append(resources.getString(R.string.common_ok))
                     }
                 }
                 is ThreadNotification -> {
                     when (type) {
                         NotificationType.THREAD_LIKE -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_thread_like_text)),
+                                template = resources.getString(R.string.notification_type_thread_like_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -196,14 +192,14 @@ object NotificationMapper {
                                 } }
                             )
                         }
-                        else -> append(resources.getString((R.string.common_ok)))
+                        else -> append(resources.getString(R.string.common_ok))
                     }
                 }
                 is ThreadCommentNotification -> {
                     when (type) {
                         NotificationType.THREAD_COMMENT_MENTION -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_thread_comment_mention_text)),
+                                template = resources.getString(R.string.notification_type_thread_comment_mention_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -213,7 +209,7 @@ object NotificationMapper {
                         }
                         NotificationType.THREAD_COMMENT_REPLY -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_thread_comment_reply_text)),
+                                template = resources.getString(R.string.notification_type_thread_comment_reply_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -226,7 +222,7 @@ object NotificationMapper {
                         }
                         NotificationType.THREAD_SUBSCRIBED -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_thread_subscribed_text)),
+                                template = resources.getString(R.string.notification_type_thread_subscribed_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -239,7 +235,7 @@ object NotificationMapper {
                         }
                         NotificationType.THREAD_COMMENT_LIKE -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_thread_comment_like_text)),
+                                template = resources.getString(R.string.notification_type_thread_comment_like_text),
                                 { link(notification.user?.nickname ?: "", linkStyle) {
                                     user?.let {
                                         onEntityClick(EntityType.User(user = user), user.id)
@@ -250,15 +246,15 @@ object NotificationMapper {
                                 } }
                             )
                         }
-                        else -> append(resources.getString((R.string.common_ok)))
+                        else -> append(resources.getString(R.string.common_ok))
                     }
                 }
                 is MediaNotification -> {
                     when (type) {
                         NotificationType.RELATED_MEDIA_ADDITION -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_related_media_addition_text)),
-                                { link(notification.mediaTitle.preferred(titleType), linkStyle) {
+                                template = resources.getString(R.string.notification_type_related_media_addition_text),
+                                { link(notification.mediaTitle, linkStyle) {
                                     onEntityClick(
                                         when (notification.mediaType) {
                                             MediaType.ANIME -> EntityType.Anime
@@ -271,8 +267,8 @@ object NotificationMapper {
                         }
                         NotificationType.MEDIA_DATA_CHANGE -> {
                             appendTemplate(
-                                template = resources.getString((R.string.notification_type_media_data_change_text)),
-                                { link(notification.mediaTitle.preferred(titleType), linkStyle) {
+                                template = resources.getString(R.string.notification_type_media_data_change_text),
+                                { link(notification.mediaTitle, linkStyle) {
                                     onEntityClick(
                                         when (notification.mediaType) {
                                             MediaType.ANIME -> EntityType.Anime
@@ -283,14 +279,14 @@ object NotificationMapper {
                                 }
                             )
                         }
-                        else -> append(resources.getString((R.string.common_ok)))
+                        else -> append(resources.getString(R.string.common_ok))
                     }
                 }
                 is MediaMergeNotification -> {
-                    val lastSeparator = " ${resources.getString((R.string.common_and_separator))} "
+                    val lastSeparator = " ${resources.getString(R.string.common_and_separator)} "
 
                     appendTemplate(
-                        template = resources.getString((R.string.notification_type_media_merge_text)),
+                        template = resources.getString(R.string.notification_type_media_merge_text),
                         {
                             append(notification.mergedMediaTitles
                                 .joinWithLast(
@@ -299,7 +295,7 @@ object NotificationMapper {
                                 )
                             )
                         },
-                        { link(notification.mediaTitle.preferred(titleType), linkStyle) {
+                        { link(notification.mediaTitle, linkStyle) {
                             onEntityClick(
                                 when (notification.mediaType) {
                                     MediaType.ANIME -> EntityType.Anime
@@ -325,8 +321,16 @@ object NotificationMapper {
                                 )
                             )
                         }
-                        else -> { append(resources.getString((R.string.common_ok))) }
+                        else -> { append(resources.getString(R.string.common_ok)) }
                     }
+                }
+                is FollowingRequestNotification -> {
+                    appendTemplate(
+                        template = resources.getString(R.string.notification_type_follow_request_text),
+                        { link(notification.user.nickname, linkStyle) {
+                            onEntityClick(EntityType.User(notification.user), notification.user.id)
+                        } }
+                    )
                 }
             }
         }
@@ -337,14 +341,13 @@ object NotificationMapper {
         onEntityClick: (EntityType, Int) -> Unit
     ): AnnotatedString {
         val resources = LocalResources.current
-        val titleType = LocalTitleTypeController.current
         val linkStyle = SpanStyle(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
 
-        return remember(this, resources, titleType, linkStyle) {
-            annotatedText(resources, titleType, linkStyle, onEntityClick)
+        return remember(this, resources, linkStyle) {
+            annotatedText(resources, linkStyle, onEntityClick)
         }
     }
 

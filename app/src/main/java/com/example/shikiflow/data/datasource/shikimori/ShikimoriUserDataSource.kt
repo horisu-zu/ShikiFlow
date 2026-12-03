@@ -298,6 +298,11 @@ class ShikimoriUserDataSource @Inject constructor(
         }
     }
 
+    override suspend fun answerFollowRequest(
+        userId: Int,
+        action: Boolean
+    ): DataResult<Unit> { TODO("AniList API only") }
+
     override suspend fun toggleFavorite(
         animeId: Int?,
         mangaId: Int?,

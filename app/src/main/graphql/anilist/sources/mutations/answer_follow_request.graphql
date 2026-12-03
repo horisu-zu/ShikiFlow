@@ -1,0 +1,15 @@
+mutation ApproveFollowRequest(
+    $userId: Int!
+) {
+    ApproveFollowRequest(userId: $userId) {
+        ...ALUserShort
+    }
+}
+
+mutation DeclineFollowRequest(
+    $userId: Int!
+) {
+    DeclineFollowRequest(userId: $userId) {
+        ...ALUserShort
+    }
+}

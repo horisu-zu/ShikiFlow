@@ -1,7 +1,6 @@
 package com.example.shikiflow.domain.model.notification
 
 enum class NotificationType {
-    AIRING,
     FOLLOWING,
     ACTIVITY_MESSAGE,
     ACTIVITY_MENTION,
@@ -20,5 +19,7 @@ enum class NotificationType {
     MEDIA_DELETION,
     MEDIA_SUBMISSION_UPDATE,
     STAFF_SUBMISSION_UPDATE,
-    CHARACTER_SUBMISSION_UPDATE
+    CHARACTER_SUBMISSION_UPDATE,
+    FOLLOW_REQUEST,
+    FOLLOW_REQUEST_ACCEPTED
 }

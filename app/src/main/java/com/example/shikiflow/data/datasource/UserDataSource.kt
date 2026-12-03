@@ -80,6 +80,16 @@ interface UserDataSource {
         userId: Int
     ): DataResult<UserFollow>
 
+    suspend fun toggleFollow(
+        userId: Int,
+        isFollowing: Boolean
+    ): DataResult<Boolean>
+
+    suspend fun answerFollowRequest(
+        userId: Int,
+        action: Boolean
+    ): DataResult<Unit>
+
     suspend fun toggleFavorite(
         animeId: Int?,
         mangaId: Int?,
@@ -94,11 +104,6 @@ interface UserDataSource {
         ids: List<Int>,
         category: FavoriteCategory
     ): DataResult<Unit>
-
-    suspend fun toggleFollow(
-        userId: Int,
-        isFollowing: Boolean
-    ): DataResult<Boolean>
 
     suspend fun setUserSettings(
         preferredTitleType: PreferredTitleType?,

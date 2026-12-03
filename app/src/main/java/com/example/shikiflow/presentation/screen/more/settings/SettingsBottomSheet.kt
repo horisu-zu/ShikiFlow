@@ -213,7 +213,7 @@ fun NotificationPreferencesBottomSheet(
                 horizontalAlignment = Alignment.End
             ) {
                 items(
-                    items = currentPreferences.entries.filter { it.key != NotificationType.AIRING },
+                    items = currentPreferences.entries.toList(),
                     key = { it.key }
                 ) { (type, enabled) ->
                     Row(

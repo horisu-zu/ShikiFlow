@@ -240,7 +240,7 @@ fragment ALNotificationActivity on ActivityUnion {
             id
             type
             title {
-                ...MediaTitle
+                userPreferred
             }
             coverImage {
                 large

@@ -45,14 +45,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.paging.LoadState
-import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
 import com.example.shikiflow.R
 import com.example.shikiflow.presentation.common.ErrorItem
 import com.example.shikiflow.presentation.screen.more.notifications.NotificationTypeGroup.Companion.displayValue
 import com.example.shikiflow.presentation.screen.more.profile.ProfileNavOptions
 import com.example.shikiflow.presentation.viewmodel.user.notifications.NotificationsViewModel
+import com.example.shikiflow.utils.LazyListUtils.onBottomReached
 import kotlinx.coroutines.launch
 
 @Composable
@@ -169,8 +167,8 @@ fun NotificationsScreen(
                 modifier = Modifier.fillMaxSize()
             ) { page ->
                 val lazyListState = rememberLazyListState()
-                val notificationItems = notificationsViewModel.notificationItems[NotificationTypeGroup.entries[page]]
-                    ?.collectAsLazyPagingItems() ?: return@HorizontalPager
+                val groupUiState = uiState.notificationGroups[NotificationTypeGroup.entries[page]]
+                    ?: return@HorizontalPager
 
                 val isAtListTop by remember {
                     derivedStateOf {
@@ -185,18 +183,22 @@ fun NotificationsScreen(
                     }
                 }
 
-                LaunchedEffect(pagerState.currentPage, notificationItems.loadState.refresh) {
-                    if (pagerState.currentPage == NotificationTypeGroup.ALL.ordinal &&
-                        notificationItems.loadState.refresh is LoadState.NotLoading &&
-                        notificationItems.itemCount > 0
-                    ) {
+                LaunchedEffect(pagerState.currentPage, groupUiState.entries) {
+                    if (pagerState.currentPage == NotificationTypeGroup.ALL.ordinal && groupUiState.entries.isNotEmpty()) {
                         notificationsViewModel.resetUnreadCount()
                     }
                 }
 
+                if (!groupUiState.isLoading && groupUiState.hasNextPage) {
+                    lazyListState.onBottomReached(
+                        buffer = 8,
+                        onLoadMore = { notificationsViewModel.loadMore() }
+                    )
+                }
+
                 LazyColumn(
                     state = lazyListState,
-                    userScrollEnabled = notificationItems.loadState.refresh !is LoadState.Loading,
+                    userScrollEnabled = !groupUiState.isLoading,
                     contentPadding = PaddingValues(
                         horizontal = 12.dp,
                         vertical = 8.dp
@@ -204,66 +206,59 @@ fun NotificationsScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    when (notificationItems.loadState.refresh) {
-                        is LoadState.Loading -> {
-                            items(count = 24) { index ->
-                                NotificationItemPlaceholder(
-                                    itemIndex = index
+                    if (groupUiState.isLoading && groupUiState.entries.isEmpty()) {
+                        items(count = 24) { index ->
+                            NotificationItemPlaceholder(
+                                itemIndex = index
+                            )
+                        }
+                    } else if (groupUiState.errorMessage != null && groupUiState.entries.isEmpty()) {
+                        item {
+                            Box(
+                                modifier = Modifier.fillParentMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                ErrorItem(
+                                    message = groupUiState.errorMessage,
+                                    buttonLabel = stringResource(id = R.string.common_retry),
+                                    onButtonClick = { notificationsViewModel.retry() }
                                 )
                             }
                         }
-                        is LoadState.Error -> {
-                            val errorMessage = (notificationItems.loadState.refresh as LoadState.Error)
-                                .error.message
+                    } else {
+                        items(
+                            count = groupUiState.entries.size,
+                            key = { index -> groupUiState.entries[index].id }
+                        ) { index ->
+                            val notificationItem = groupUiState.entries[index]
 
+                            NotificationItem(
+                                notification = notificationItem,
+                                currentUserId = uiState.currentUserId,
+                                onEntityClick = { entityType, id ->
+                                    navOptions.navigateByEntity(entityType, id)
+                                },
+                                onRequestActionClick = { notificationId, userId, action ->
+                                    notificationsViewModel.answerFollowRequest(notificationId, userId, action)
+                                }
+                            )
+                        }
+
+                        if (groupUiState.isLoading) {
                             item {
                                 Box(
-                                    modifier = Modifier.fillParentMaxSize(),
+                                    modifier = Modifier.fillMaxSize(),
                                     contentAlignment = Alignment.Center
-                                ) {
-                                    ErrorItem(
-                                        message = errorMessage ?: stringResource(id = R.string.common_error),
-                                        buttonLabel = stringResource(id = R.string.common_retry),
-                                        onButtonClick = { notificationItems.retry() }
-                                    )
-                                }
+                                ) { CircularProgressIndicator() }
                             }
-                        }
-                        else -> {
-                            items(
-                                count = notificationItems.itemCount,
-                                key = notificationItems.itemKey { it.id }
-                            ) { index ->
-                                val notificationItem = notificationItems[index] ?: return@items
-
-                                NotificationItem(
-                                    notification = notificationItem,
-                                    currentUserId = uiState.currentUserId,
-                                    onEntityClick = { entityType, id ->
-                                        navOptions.navigateByEntity(entityType, id)
-                                    }
+                        } else if (groupUiState.errorMessage != null) {
+                            item {
+                                ErrorItem(
+                                    message = groupUiState.errorMessage,
+                                    buttonLabel = stringResource(R.string.common_retry),
+                                    showFace = false,
+                                    onButtonClick = { notificationsViewModel.retry() }
                                 )
-                            }
-
-                            if (notificationItems.loadState.append is LoadState.Loading) {
-                                item {
-                                    Box(
-                                        modifier = Modifier.fillMaxSize(),
-                                        contentAlignment = Alignment.Center
-                                    ) { CircularProgressIndicator() }
-                                }
-                            } else if (notificationItems.loadState.append is LoadState.Error) {
-                                val errorMessage = (notificationItems.loadState.append as LoadState.Error)
-                                    .error.message
-
-                                item {
-                                    ErrorItem(
-                                        message = errorMessage ?: stringResource(R.string.common_error),
-                                        buttonLabel = stringResource(R.string.common_retry),
-                                        showFace = false,
-                                        onButtonClick = { notificationItems.retry() }
-                                    )
-                                }
                             }
                         }
                     }

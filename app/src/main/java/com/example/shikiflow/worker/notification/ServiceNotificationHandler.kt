@@ -34,9 +34,6 @@ class ServiceNotificationHandler @Inject constructor(
         if (notificationPreferences.values.none { it }) return
 
         val resources = context.resources
-        val preferredTitleType = settingsRepository.userSettingsFlow
-            .mapNotNull { it?.preferredTitleType }
-            .first()
         val lastCreatedAt = settingsRepository.notificationSettingsFlow
             .map { it.lastNotificationTimestamp }
             .first()
@@ -76,10 +73,7 @@ class ServiceNotificationHandler @Inject constructor(
                                     channelId = SERVICE_NOTIFICATION_CHANNEL_ID,
                                     group = SERVICE_NOTIFICATION_GROUP_ID,
                                     title = resources.getString(notification.type.displayValue()),
-                                    text = notification.annotatedText(
-                                        resources = resources,
-                                        titleType = preferredTitleType
-                                    ).toString()
+                                    text = notification.annotatedText(resources = resources).toString()
                                 )
                             }
 

@@ -153,7 +153,6 @@ class ShikiBrowseViewModel @Inject constructor(
     override fun retry() {
         updateSection { sectionState ->
             sectionState.copy(
-                page = sectionState.page,
                 isRefreshing = true,
                 hasNextPage = true
             )

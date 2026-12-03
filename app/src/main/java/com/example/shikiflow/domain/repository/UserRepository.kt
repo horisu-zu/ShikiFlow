@@ -103,6 +103,11 @@ interface UserRepository {
         isFollowing: Boolean
     ): DataResult<Boolean>
 
+    suspend fun answerFollowRequest(
+        userId: Int,
+        action: Boolean
+    ): DataResult<Unit>
+
     suspend fun setUserSettings(
         preferredTitleType: PreferredTitleType? = null,
         scoreFormat: ScoreFormat? = null,

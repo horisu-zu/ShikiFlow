@@ -1,6 +1,5 @@
 package com.example.shikiflow.domain.model.user.activity
 
-import com.example.shikiflow.domain.model.media_details.MediaTitle
 import com.example.shikiflow.domain.model.track.UserRateStatus
 import com.example.shikiflow.domain.model.tracks.MediaType
 import com.example.shikiflow.domain.model.user.UserShort
@@ -14,7 +13,7 @@ data class ListNotificationActivity(
     override val id: Int,
     override val type: ActivityType = ActivityType.LIST,
     val mediaType: MediaType,
-    val title: MediaTitle?,
+    val title: String?,
     val coverImageUrl: String?,
     val status: UserRateStatus,
     val progress: List<Int>,

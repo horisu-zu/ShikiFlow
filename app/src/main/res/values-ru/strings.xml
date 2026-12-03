@@ -1020,6 +1020,9 @@
     <string name="notification_type_media_submission_update_label">Статус заявки (тайтл)</string>
     <string name="notification_type_staff_submission_update_label">Статус заявки (персонал)</string>
     <string name="notification_type_character_submission_update_label">Статус заявки (персонаж)</string>
+    <string name="notification_type_follow_request_label">Запрос на отслеживание</string>
+    <string name="notification_type_follow_request_accepted_label">Принятие запроса на отслеживание</string>
+
     <string name="notification_type_airing_description">Уведомлять о выходе новой серии аниме из вашего списка</string>
     <string name="notification_type_following_description">Уведомлять, когда на вас подписываются</string>
     <string name="notification_type_activity_message_description">Уведомлять о новых сообщениях</string>
@@ -1040,6 +1043,8 @@
     <string name="notification_type_media_submission_update_description">Уведомлять об изменении статуса вашей заявки на тайтл</string>
     <string name="notification_type_staff_submission_update_description">Уведомлять об изменении статуса вашей заявки на персонал</string>
     <string name="notification_type_character_submission_update_description">Уведомлять об изменении статуса вашей заявки на персонажа</string>
+    <string name="notification_type_follow_request_description">Уведомлять о запросах на отслеживание</string>
+    <string name="notification_type_follow_request_accepted_description">Уведомлять о принятых запросах на отслеживание</string>
 
     <string name="notification_type_airing_text">Вышел эпизод %1$d — %2$s</string>
     <string name="notification_type_following_text">Пользователь %1$s подписался на вас</string>
@@ -1059,6 +1064,8 @@
     <string name="notification_type_media_merge_text">%1$s объединено в %2$s</string>
     <string name="notification_type_media_deletion_text">%1$s удалено с сайта</string>
     <string name="notification_type_submission_text">Статус вашей заявки: %1$s</string>
+    <string name="notification_type_follow_request_text">%1$s отправил запрос на отслеживание</string>
+    <string name="notification_type_follow_request_accepted_text">%1$s принял ваш запрос на отслеживание</string>
 
     <string name="submission_status_accepted">Принято</string>
     <string name="submission_status_partially_accepted">Частично принято</string>

@@ -5,9 +5,6 @@ import com.example.shikiflow.domain.model.notification.NotificationType
 
 enum class NotificationTypeGroup(val types: List<NotificationType> = emptyList()) {
     ALL,
-    AIRING(
-        listOf(NotificationType.AIRING)
-    ),
     ACTIVITY(
         listOf(
             NotificationType.ACTIVITY_MESSAGE,
@@ -28,7 +25,11 @@ enum class NotificationTypeGroup(val types: List<NotificationType> = emptyList()
         )
     ),
     FOLLOWS(
-        listOf(NotificationType.FOLLOWING)
+        listOf(
+            NotificationType.FOLLOWING,
+            NotificationType.FOLLOW_REQUEST,
+            NotificationType.FOLLOW_REQUEST_ACCEPTED
+        )
     ),
     MEDIA(
         listOf(
@@ -50,7 +51,6 @@ enum class NotificationTypeGroup(val types: List<NotificationType> = emptyList()
         fun NotificationTypeGroup.displayValue(): Int {
             return when (this) {
                 ALL -> R.string.common_all
-                AIRING -> R.string.notification_type_group_airing
                 ACTIVITY -> R.string.notification_type_group_activity
                 FORUM -> R.string.notification_type_group_forum
                 FOLLOWS -> R.string.notification_type_group_follows

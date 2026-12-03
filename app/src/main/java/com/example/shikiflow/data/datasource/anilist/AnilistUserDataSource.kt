@@ -7,7 +7,9 @@ import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.Optional
 import com.apollographql.cache.normalized.FetchPolicy
 import com.apollographql.cache.normalized.fetchPolicy
+import com.example.graphql.anilist.ApproveFollowRequestMutation
 import com.example.graphql.anilist.CurrentUserQuery
+import com.example.graphql.anilist.DeclineFollowRequestMutation
 import com.example.graphql.anilist.ShortUserRateQuery
 import com.example.graphql.anilist.ToggleFavoriteMutation
 import com.example.graphql.anilist.ToggleFollowMutation
@@ -570,6 +572,22 @@ class AnilistUserDataSource @Inject constructor(
         } catch (e: Exception) {
             DataResult.Error(e.message ?: "Unknown Error")
         }
+    }
+
+    override suspend fun answerFollowRequest(
+        userId: Int,
+        action: Boolean
+    ): DataResult<Unit> {
+        val followRequestMutation = when (action) {
+            true -> ApproveFollowRequestMutation(userId)
+            false -> DeclineFollowRequestMutation(userId)
+        }
+
+        val response = apolloClient.mutation(followRequestMutation)
+            .execute()
+            .asDataResult { Unit }
+
+        return response
     }
 
     override suspend fun toggleFavorite(

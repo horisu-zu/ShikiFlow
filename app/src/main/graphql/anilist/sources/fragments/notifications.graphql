@@ -3,21 +3,6 @@ fragment ALNotificationOption on NotificationOption {
     enabled
 }
 
-fragment ALAiringNotification on AiringNotification {
-    id
-    animeId
-    episode
-    media {
-        title {
-                ...MediaTitle
-        }
-        coverImage {
-            large
-        }
-    }
-    createdAt
-}
-
 fragment ALFollowingNotification on FollowingNotification {
     id
     user {
@@ -79,8 +64,6 @@ fragment ALActivityLikeNotification on ActivityLikeNotification {
 
 fragment ALActivityReplyLikeNotification on ActivityReplyLikeNotification {
     id
-    activityId
-    userId
     user {
         ...ALUserShort
     }
@@ -156,7 +139,6 @@ fragment ALThreadLikeNotification on ThreadLikeNotification {
     id
     threadId
     thread {
-        id
         title
     }
     user {
@@ -170,7 +152,7 @@ fragment ALRelatedMediaAdditionNotification on RelatedMediaAdditionNotification 
     mediaId
     media {
         title {
-            ...MediaTitle
+            userPreferred
         }
         coverImage {
             large
@@ -186,7 +168,7 @@ fragment ALMediaDataChangeNotification on MediaDataChangeNotification {
     reason
     media {
         title {
-            ...MediaTitle
+            userPreferred
         }
         coverImage {
             large
@@ -202,7 +184,7 @@ fragment ALMediaMergeNotification on MediaMergeNotification {
     reason
     media {
         title {
-            ...MediaTitle
+            userPreferred
         }
         coverImage {
             large
@@ -265,6 +247,23 @@ fragment ALCharacterSubmissionUpdateNotification on CharacterSubmissionUpdateNot
         image {
             large
         }
+    }
+    createdAt
+}
+
+fragment ALFollowRequestNotification on FollowRequestNotification {
+    id
+    pending
+    user {
+        ...ALUserShort
+    }
+    createdAt
+}
+
+fragment ALFollowRequestAcceptedNotification on FollowRequestAcceptedNotification {
+    id
+    user {
+        ...ALUserShort
     }
     createdAt
 }

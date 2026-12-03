@@ -1838,6 +1838,12 @@ enum NotificationType {
     A user's character submission has been accepted, partially accepted, or rejected
     """
     CHARACTER_SUBMISSION_UPDATE
+
+    """A user has asked to follow you"""
+    FOLLOW_REQUEST
+
+    """A user has accepted your request to follow them"""
+    FOLLOW_REQUEST_ACCEPTED
 }
 
 """The language the user wants to see staff and character names in"""
@@ -3849,7 +3855,7 @@ enum AiringSort {
 }
 
 """Notification union type"""
-union NotificationUnion = AiringNotification | FollowingNotification | ActivityMessageNotification | ActivityMentionNotification | ActivityReplyNotification | ActivityReplySubscribedNotification | ActivityLikeNotification | ActivityReplyLikeNotification | ThreadCommentMentionNotification | ThreadCommentReplyNotification | ThreadCommentSubscribedNotification | ThreadCommentLikeNotification | ThreadLikeNotification | RelatedMediaAdditionNotification | MediaDataChangeNotification | MediaMergeNotification | MediaDeletionNotification | MediaSubmissionUpdateNotification | StaffSubmissionUpdateNotification | CharacterSubmissionUpdateNotification
+union NotificationUnion = AiringNotification | FollowingNotification | ActivityMessageNotification | ActivityMentionNotification | ActivityReplyNotification | ActivityReplySubscribedNotification | ActivityLikeNotification | ActivityReplyLikeNotification | ThreadCommentMentionNotification | ThreadCommentReplyNotification | ThreadCommentSubscribedNotification | ThreadCommentLikeNotification | ThreadLikeNotification | RelatedMediaAdditionNotification | MediaDataChangeNotification | MediaMergeNotification | MediaDeletionNotification | MediaSubmissionUpdateNotification | StaffSubmissionUpdateNotification | CharacterSubmissionUpdateNotification | FollowRequestNotification | FollowRequestAcceptedNotification
 
 """Notification for when an episode of anime airs"""
 type AiringNotification {
@@ -4791,6 +4797,53 @@ type CharacterSubmissionUpdateNotification {
     character: Character
 }
 
+"""Notification for when a user asks to follow the authenticated user"""
+type FollowRequestNotification {
+    """The id of the Notification"""
+    id: Int!
+
+    """The id of the user who sent the request"""
+    userId: Int!
+
+    """The type of notification"""
+    type: NotificationType
+
+    """The notification context text"""
+    context: String
+
+    """If the request is still waiting for an answer"""
+    pending: Boolean
+
+    """The time the notification was created at"""
+    createdAt: Int
+
+    """The user who sent the request"""
+    user: User
+}
+
+"""
+Notification for when a user accepts the authenticated user's request to follow them
+"""
+type FollowRequestAcceptedNotification {
+    """The id of the Notification"""
+    id: Int!
+
+    """The id of the user who accepted the request"""
+    userId: Int!
+
+    """The type of notification"""
+    type: NotificationType
+
+    """The notification context text"""
+    context: String
+
+    """The time the notification was created at"""
+    createdAt: Int
+
+    """The user who accepted the request"""
+    user: User
+}
+
 """Activity sort enums"""
 enum ActivitySort {
     ID
@@ -5420,6 +5473,20 @@ type Mutation {
     ): Deleted
     UpdateAniChartSettings(titleLanguage: String, outgoingLinkProvider: String, theme: String, sort: String): Json
     UpdateAniChartHighlights(highlights: [AniChartHighlightInput]): Json
+
+    """Let a user who asked to follow the authenticated user follow them"""
+    ApproveFollowRequest(
+        """The id of the user who sent the request"""
+        userId: Int
+    ): User
+
+    """
+    Turn down a user's request to follow the authenticated user. They are not told.
+    """
+    DeclineFollowRequest(
+        """The id of the user who sent the request"""
+        userId: Int
+    ): User
 }
 
 """Notification option input"""

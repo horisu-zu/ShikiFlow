@@ -1019,6 +1019,9 @@
     <string name="notification_type_media_submission_update_label">Статус заявки (тайтл)</string>
     <string name="notification_type_staff_submission_update_label">Статус заявки (персонал)</string>
     <string name="notification_type_character_submission_update_label">Статус заявки (персонаж)</string>
+    <string name="notification_type_follow_request_label">Фолоу-запит</string>
+    <string name="notification_type_follow_request_accepted_label">Прийняття фолоу-запиту</string>
+
     <string name="notification_type_airing_description">Сповіщати про вихід нової серії аніме з вашого списку</string>
     <string name="notification_type_following_description">Сповіщати, коли на вас підписуються</string>
     <string name="notification_type_activity_message_description">Сповіщати про нові повідомлення</string>
@@ -1039,6 +1042,8 @@
     <string name="notification_type_media_submission_update_description">Сповіщати про зміну статусу вашої заявки на тайтл</string>
     <string name="notification_type_staff_submission_update_description">Сповіщати про зміну статусу вашої заявки на персонал</string>
     <string name="notification_type_character_submission_update_description">Сповіщати про зміну статусу вашої заявки на персонажа</string>
+    <string name="notification_type_follow_request_description">Сповіщати про фолоу-запити</string>
+    <string name="notification_type_follow_request_accepted_description">Сповіщати про прийняття фолоу-запитів</string>
 
     <string name="notification_type_airing_text">Вийшов епізод %1$d — %2$s</string>
     <string name="notification_type_following_text">Користувач %1$s підписався на вас</string>
@@ -1058,6 +1063,8 @@
     <string name="notification_type_media_merge_text">%1$s об’єднано з %2$s</string>
     <string name="notification_type_media_deletion_text">%1$s видалено із сайту</string>
     <string name="notification_type_submission_text">Статус вашої заявки: %1$s</string>
+    <string name="notification_type_follow_request_text">%1$s надіслав фолоу-запит</string>
+    <string name="notification_type_follow_request_accepted_text">%1$s прийняв ваш фолоу-запит</string>
 
     <string name="submission_status_accepted">Прийнято</string>
     <string name="submission_status_partially_accepted">Частково прийнято</string>

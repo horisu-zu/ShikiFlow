@@ -130,7 +130,7 @@ object AnilistUserMapper {
                     ALActivityType.MANGA_LIST -> MediaType.MANGA
                     else -> null
                 } ?: MediaType.ANIME,
-                title = listActivity.media?.title?.mediaTitle?.toDomainTitle(),
+                title = listActivity.media?.title?.userPreferred,
                 coverImageUrl = listActivity.media?.coverImage?.large,
                 status = listActivity.status.toUserRateStatus(),
                 progress = listActivity.progress?.toProgress() ?: emptyList()

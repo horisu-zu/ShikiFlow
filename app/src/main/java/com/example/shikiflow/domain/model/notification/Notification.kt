@@ -1,6 +1,5 @@
 package com.example.shikiflow.domain.model.notification
 
-import com.example.shikiflow.domain.model.media_details.MediaTitle
 import com.example.shikiflow.domain.model.tracks.MediaType
 import com.example.shikiflow.domain.model.user.UserShort
 import com.example.shikiflow.domain.model.user.activity.NotificationActivity
@@ -11,16 +10,6 @@ sealed interface Notification {
     val createdAt: Instant
     val type: NotificationType
 }
-
-data class AiringNotification(
-    override val id: Int,
-    override val type: NotificationType = NotificationType.AIRING,
-    override val createdAt: Instant,
-    val mediaTitle: MediaTitle,
-    val mediaId: Int,
-    val coverImageUrl: String?,
-    val episodeNumber: Int
-): Notification
 
 data class FollowingNotification(
     override val id: Int,
@@ -33,7 +22,7 @@ data class MediaNotification(
     override val id: Int,
     override val createdAt: Instant,
     override val type: NotificationType,
-    val mediaTitle: MediaTitle,
+    val mediaTitle: String,
     val mediaId: Int,
     val coverImageUrl: String?,
     val mediaType: MediaType,
@@ -44,7 +33,7 @@ data class MediaMergeNotification(
     override val id: Int,
     override val createdAt: Instant,
     override val type: NotificationType = NotificationType.MEDIA_MERGE,
-    val mediaTitle: MediaTitle,
+    val mediaTitle: String,
     val mediaId: Int,
     val coverImageUrl: String?,
     val mediaType: MediaType,
@@ -97,4 +86,12 @@ data class SubmissionNotification(
     val notes: String?,
     val contentId: Int,
     val mediaType: MediaType? = null
+): Notification
+
+data class FollowingRequestNotification(
+    override val id: Int,
+    override val createdAt: Instant,
+    override val type: NotificationType,
+    val isPending: Boolean,
+    val user: UserShort
 ): Notification

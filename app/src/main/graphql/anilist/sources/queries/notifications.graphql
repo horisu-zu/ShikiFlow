@@ -6,9 +6,6 @@ query Notifications(
 ) {
     Page(page: $page, perPage: $perPage) {
         notifications(resetNotificationCount: $resetCount, type_in: $typeIn) {
-            ... on AiringNotification {
-                ...ALAiringNotification
-            }
             ... on FollowingNotification {
                 ...ALFollowingNotification
             }
@@ -66,6 +63,15 @@ query Notifications(
             ... on CharacterSubmissionUpdateNotification {
                 ...ALCharacterSubmissionUpdateNotification
             }
+            ... on FollowRequestNotification {
+                ...ALFollowRequestNotification
+            }
+            ... on FollowRequestAcceptedNotification {
+                ...ALFollowRequestAcceptedNotification
+            }
+        }
+        pageInfo {
+            ...CommonPage
         }
     }
 }

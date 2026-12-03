@@ -65,6 +65,8 @@
     <string name="common_ok" translatable="false">OK</string>
     <string name="common_default">Default</string>
     <string name="common_confirm">Confirm</string>
+    <string name="common_accept">Accept</string>
+    <string name="common_decline">Decline</string>
     <string name="common_add">Add</string>
     <string name="common_all">All</string>
     <string name="common_update">Update</string>
@@ -1041,6 +1043,9 @@ f
     <string name="notification_type_media_submission_update_label">Media Submission Update</string>
     <string name="notification_type_staff_submission_update_label">Staff Submission Update</string>
     <string name="notification_type_character_submission_update_label">Character Submission Update</string>
+    <string name="notification_type_follow_request_label">Follow Request</string>
+    <string name="notification_type_follow_request_accepted_label">Follow Request Accepted</string>
+
     <string name="notification_type_airing_description">Get notified when a new episode of an anime on your list airs</string>
     <string name="notification_type_following_description">Get notified when someone follows you</string>
     <string name="notification_type_activity_message_description">Get notified when you receive a message</string>
@@ -1061,6 +1066,8 @@ f
     <string name="notification_type_media_submission_update_description">Get notified when your media submission status changes</string>
     <string name="notification_type_staff_submission_update_description">Get notified when your staff submission status changes</string>
     <string name="notification_type_character_submission_update_description">Get notified when your character submission status changes</string>
+    <string name="notification_type_follow_request_description">Get notified when users send you following requests</string>
+    <string name="notification_type_follow_request_accepted_description">Get notified when users accept your following requests</string>
 
     <string name="notification_type_airing_text">Episode %1$d of %2$s aired</string>
     <string name="notification_type_following_text">%1$s started following you</string>
@@ -1080,6 +1087,8 @@ f
     <string name="notification_type_media_merge_text">%1$s were merged into %2$s</string>
     <string name="notification_type_media_deletion_text">%1$s was deleted from the site</string>
     <string name="notification_type_submission_text">Your submission was %1$s</string>
+    <string name="notification_type_follow_request_text">%1$s requested to follow you</string>
+    <string name="notification_type_follow_request_accepted_text">%1$s accepted your follow request</string>
 
     <string name="submission_status_accepted">Accepted</string>
     <string name="submission_status_partially_accepted">Partially Accepted</string>
