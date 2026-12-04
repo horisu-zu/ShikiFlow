@@ -117,8 +117,10 @@ fun NotificationItem(
             Row(
                 modifier = modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start)
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .padding(all = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 val imageUrl = when (notification) {
                     is MediaNotification -> notification.coverImageUrl
@@ -136,25 +138,45 @@ fun NotificationItem(
                     )
                 }
 
-                Text(
-                    text = notification.annotatedText(onEntityClick = onEntityClick),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(vertical = 8.dp)
-                )
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
+                    ) {
+                        Text(
+                            text = notification.annotatedText(onEntityClick = onEntityClick),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f)
+                        )
 
-                Text(
-                    text = Converter.formatInstant(instant = notification.createdAt),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
-                    ),
-                    modifier = Modifier.padding(
-                        top = 8.dp,
-                        bottom = 8.dp,
-                        end = 8.dp
-                    )
-                )
+                        Text(
+                            text = Converter.formatInstant(instant = notification.createdAt),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+                            )
+                        )
+                    }
+
+                    val reason = when (notification) {
+                        is MediaNotification -> notification.reason
+                        is MediaMergeNotification -> notification.reason
+                        is MediaDeletionNotification -> null
+                    }
+
+                    reason?.let {
+                        Text(
+                            text = reason,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(MaterialTheme.colorScheme.background)
+                                .padding(all = 6.dp)
+                        )
+                    }
+                }
             }
         }
     }
@@ -173,6 +195,7 @@ fun NotificationItemPlaceholder(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(all = 8.dp)
             .shimmerEffect(overContent = true),
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start)
     ) {
@@ -190,9 +213,7 @@ fun NotificationItemPlaceholder(
             maxLines = 4,
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start),
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier
-                .weight(1f)
-                .padding(vertical = 8.dp)
+            modifier = Modifier.weight(1f)
         ) {
             repeat(4 + indexValue * 2) { index ->
                 val indexValue = index % 8 + 1
@@ -213,11 +234,6 @@ fun NotificationItemPlaceholder(
 
         Box(
             modifier = Modifier
-                .padding(
-                    top = 8.dp,
-                    bottom = 8.dp,
-                    end = 8.dp
-                )
                 .width(40.dp)
                 .background(
                     color = MaterialTheme.colorScheme.onSurface,

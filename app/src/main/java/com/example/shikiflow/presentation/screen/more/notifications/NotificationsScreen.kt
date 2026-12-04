@@ -47,6 +47,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shikiflow.R
 import com.example.shikiflow.presentation.common.ErrorItem
+import com.example.shikiflow.presentation.common.PullToRefreshCustomBox
 import com.example.shikiflow.presentation.screen.more.notifications.NotificationTypeGroup.Companion.displayValue
 import com.example.shikiflow.presentation.screen.more.profile.ProfileNavOptions
 import com.example.shikiflow.presentation.viewmodel.user.notifications.NotificationsViewModel
@@ -176,6 +177,9 @@ fun NotificationsScreen(
                         lazyListState.firstVisibleItemScrollOffset == 0
                     }
                 }
+                val shouldLoadMore = remember(groupUiState) {
+                    !groupUiState.isLoading && !groupUiState.isRefreshing && groupUiState.hasNextPage
+                }
 
                 LaunchedEffect(pagerState.currentPage, isAtListTop) {
                     if (pagerState.currentPage == page) {
@@ -189,76 +193,81 @@ fun NotificationsScreen(
                     }
                 }
 
-                if (!groupUiState.isLoading && groupUiState.hasNextPage) {
+                if (shouldLoadMore) {
                     lazyListState.onBottomReached(
                         buffer = 8,
                         onLoadMore = { notificationsViewModel.loadMore() }
                     )
                 }
 
-                LazyColumn(
-                    state = lazyListState,
-                    userScrollEnabled = !groupUiState.isLoading,
-                    contentPadding = PaddingValues(
-                        horizontal = 12.dp,
-                        vertical = 8.dp
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxSize()
+                PullToRefreshCustomBox(
+                    isRefreshing = groupUiState.isRefreshing,
+                    onRefresh = { notificationsViewModel.refresh() }
                 ) {
-                    if (groupUiState.isLoading && groupUiState.entries.isEmpty()) {
-                        items(count = 24) { index ->
-                            NotificationItemPlaceholder(
-                                itemIndex = index
-                            )
-                        }
-                    } else if (groupUiState.errorMessage != null && groupUiState.entries.isEmpty()) {
-                        item {
-                            Box(
-                                modifier = Modifier.fillParentMaxSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                ErrorItem(
-                                    message = groupUiState.errorMessage,
-                                    buttonLabel = stringResource(id = R.string.common_retry),
-                                    onButtonClick = { notificationsViewModel.retry() }
+                    LazyColumn(
+                        state = lazyListState,
+                        userScrollEnabled = !groupUiState.isLoading,
+                        contentPadding = PaddingValues(
+                            horizontal = 12.dp,
+                            vertical = 8.dp
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        if (groupUiState.isLoading && groupUiState.entries.isEmpty()) {
+                            items(count = 24) { index ->
+                                NotificationItemPlaceholder(
+                                    itemIndex = index
                                 )
                             }
-                        }
-                    } else {
-                        items(
-                            count = groupUiState.entries.size,
-                            key = { index -> groupUiState.entries[index].id }
-                        ) { index ->
-                            val notificationItem = groupUiState.entries[index]
-
-                            NotificationItem(
-                                notification = notificationItem,
-                                currentUserId = uiState.currentUserId,
-                                onEntityClick = { entityType, id ->
-                                    navOptions.navigateByEntity(entityType, id)
-                                },
-                                onRequestActionClick = { notificationId, userId, action ->
-                                    notificationsViewModel.answerFollowRequest(notificationId, userId, action)
-                                }
-                            )
-                        }
-
-                        if (groupUiState.isLoading) {
+                        } else if (groupUiState.errorMessage != null && groupUiState.entries.isEmpty()) {
                             item {
                                 Box(
-                                    modifier = Modifier.fillMaxSize(),
+                                    modifier = Modifier.fillParentMaxSize(),
                                     contentAlignment = Alignment.Center
-                                ) { CircularProgressIndicator() }
+                                ) {
+                                    ErrorItem(
+                                        message = groupUiState.errorMessage,
+                                        buttonLabel = stringResource(id = R.string.common_retry),
+                                        onButtonClick = { notificationsViewModel.retry() }
+                                    )
+                                }
                             }
-                        } else if (groupUiState.errorMessage != null) {
-                            item {
-                                ErrorItem(
-                                    message = groupUiState.errorMessage,
-                                    buttonLabel = stringResource(R.string.common_retry),
-                                    showFace = false,
-                                    onButtonClick = { notificationsViewModel.retry() }
+                        } else {
+                            items(
+                                count = groupUiState.entries.size,
+                                key = { index -> groupUiState.entries[index].id }
+                            ) { index ->
+                                val notificationItem = groupUiState.entries[index]
+
+                                NotificationItem(
+                                    notification = notificationItem,
+                                    currentUserId = uiState.currentUserId,
+                                    onEntityClick = { entityType, id ->
+                                        navOptions.navigateByEntity(entityType, id)
+                                    },
+                                    onRequestActionClick = { notificationId, userId, action ->
+                                        notificationsViewModel.answerFollowRequest(notificationId, userId, action)
+                                    }
                                 )
+                            }
+
+                            if (groupUiState.isLoading) {
+                                item {
+                                    Box(
+                                        modifier = Modifier.fillMaxSize(),
+                                        contentAlignment = Alignment.Center
+                                    ) { CircularProgressIndicator() }
+                                }
+                            } else if (groupUiState.errorMessage != null) {
+                                item {
+                                    ErrorItem(
+                                        message = groupUiState.errorMessage,
+                                        buttonLabel = stringResource(R.string.common_retry),
+                                        showFace = false,
+                                        onButtonClick = { notificationsViewModel.retry() }
+                                    )
+                                }
                             }
                         }
                     }
