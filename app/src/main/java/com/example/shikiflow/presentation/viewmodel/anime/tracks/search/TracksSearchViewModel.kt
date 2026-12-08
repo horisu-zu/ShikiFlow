@@ -228,7 +228,8 @@ class TracksSearchViewModel @Inject constructor(
         _params.update { params ->
             params.copy(
                 filters = TracksFilters(
-                    mediaType = params.filters.mediaType
+                    mediaType = params.filters.mediaType,
+                    query = params.filters.query
                 )
             )
         }

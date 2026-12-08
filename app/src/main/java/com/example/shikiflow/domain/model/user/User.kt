@@ -30,8 +30,3 @@ data class CurrentUser(
     val notificationPreferences: Map<NotificationType, Boolean> = emptyMap(),
     val unreadNotificationsCount: Int? = null
 ): BaseUser
-
-data class UserFollow(
-    val isFollowing: Boolean,
-    val isFollower: Boolean? = null
-)

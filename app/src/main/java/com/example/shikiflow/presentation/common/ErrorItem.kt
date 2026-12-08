@@ -49,11 +49,13 @@ fun ErrorItem(
                 textAlign = TextAlign.Center
             )
         }
+
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center
         )
+
         buttonLabel?.let { label ->
             Button(
                 onClick = onButtonClick,

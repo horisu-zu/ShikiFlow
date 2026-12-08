@@ -353,20 +353,22 @@ class ShikimoriUserDataSource @Inject constructor(
 
     override suspend fun toggleFollow(
         userId: Int,
-        isFollowing: Boolean
-    ): DataResult<Boolean> {
+        isFollowing: Boolean,
+        isFollowRequested: Boolean
+    ): DataResult<UserFollow> {
         return try {
             when(isFollowing) {
                 true -> {
                     userApi.addFriend(userId.toLong())
 
-                    DataResult.Success(true)
+                    DataResult.Success(UserFollow(isFollowing = true))
                 }
                 false -> {
                     userApi.deleteFriend(userId.toLong())
 
-                    DataResult.Success(false)
+                    DataResult.Success(UserFollow(isFollowing = false))
                 }
+                else -> throw IllegalStateException("Unknown Variable")
             }
         } catch (e: Exception) {
             DataResult.Error(e.message ?: "Unknown Error")

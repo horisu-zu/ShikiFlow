@@ -8,6 +8,7 @@ import com.apollographql.apollo.api.Optional
 import com.apollographql.cache.normalized.FetchPolicy
 import com.apollographql.cache.normalized.fetchPolicy
 import com.example.graphql.anilist.ApproveFollowRequestMutation
+import com.example.graphql.anilist.CancelFollowRequestMutation
 import com.example.graphql.anilist.CurrentUserQuery
 import com.example.graphql.anilist.DeclineFollowRequestMutation
 import com.example.graphql.anilist.ShortUserRateQuery
@@ -43,6 +44,7 @@ import com.example.shikiflow.data.mapper.anilist.AnilistThreadsMapper.toDomainTh
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toAnilistPreferences
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toDomain
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toDomainActivity
+import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toDomainPrivacy
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toDomainUser
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toGenreStats
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toOverviewStats
@@ -564,7 +566,9 @@ class AnilistUserDataSource @Inject constructor(
                 .asDataResult { data ->
                     UserFollow(
                         isFollowing = data.User?.isFollowing ?: false,
-                        isFollower = data.User?.isFollower
+                        isFollowRequested = data.User?.isFollowRequested,
+                        isFollower = data.User?.isFollower,
+                        privacy = data.User?.privacy?.toDomainPrivacy()
                     )
                 }
 
@@ -642,17 +646,39 @@ class AnilistUserDataSource @Inject constructor(
 
     override suspend fun toggleFollow(
         userId: Int,
-        isFollowing: Boolean
-    ): DataResult<Boolean> {
-        val toggleFollowMutation = ToggleFollowMutation(userId = userId)
+        isFollowing: Boolean,
+        isFollowRequested: Boolean
+    ): DataResult<UserFollow> {
+        when {
+            isFollowRequested -> {
+                val cancelRequestMutation = CancelFollowRequestMutation(userId = userId)
 
-        val response = apolloClient.mutation(toggleFollowMutation)
-            .execute()
-            .asDataResult { data ->
-                data.ToggleFollow?.isFollowing == true
+                val response = apolloClient.mutation(cancelRequestMutation)
+                    .execute()
+                    .asDataResult { data ->
+                        UserFollow(
+                            isFollowing = data.CancelFollowRequest?.isFollowing ?: false,
+                            isFollowRequested = data.CancelFollowRequest?.isFollowRequested
+                        )
+                    }
+
+                return response
             }
+            else -> {
+                val toggleFollowMutation = ToggleFollowMutation(userId = userId)
 
-        return response
+                val response = apolloClient.mutation(toggleFollowMutation)
+                    .execute()
+                    .asDataResult { data ->
+                        UserFollow(
+                            isFollowing = data.ToggleFollow?.isFollowing ?: false,
+                            isFollowRequested = data.ToggleFollow?.isFollowRequested
+                        )
+                    }
+
+                return response
+            }
+        }
     }
 
     override suspend fun setUserSettings(

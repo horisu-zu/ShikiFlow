@@ -119,8 +119,7 @@ fun NotificationItem(
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .padding(all = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start),
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start)
             ) {
                 val imageUrl = when (notification) {
                     is MediaNotification -> notification.coverImageUrl

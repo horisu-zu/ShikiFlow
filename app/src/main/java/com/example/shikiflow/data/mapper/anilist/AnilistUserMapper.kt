@@ -26,6 +26,7 @@ import com.example.graphql.anilist.fragment.ALUserTags
 import com.example.graphql.anilist.fragment.ALUserVoiceActors
 import com.example.graphql.anilist.type.MediaListStatus
 import com.example.graphql.anilist.type.NotificationOptionInput
+import com.example.graphql.anilist.type.UserPrivacy as ALUserPrivacy
 import com.example.shikiflow.data.mapper.anilist.AnilistNotificationsMapper.toAnilistType
 import com.example.shikiflow.data.mapper.anilist.AnilistNotificationsMapper.toDomainType
 import com.example.shikiflow.data.mapper.anilist.AnilistStaffMapper.toDomain
@@ -61,6 +62,7 @@ import com.example.shikiflow.domain.model.user.activity.ListActivity
 import com.example.shikiflow.domain.model.user.activity.MessageActivity
 import com.example.shikiflow.domain.model.user.activity.TextActivity
 import com.example.shikiflow.domain.model.user.UserFavorite
+import com.example.shikiflow.domain.model.user.UserPrivacy
 import com.example.shikiflow.domain.model.user.UserSettings
 import com.example.shikiflow.domain.model.user.UserShort
 import com.example.shikiflow.domain.model.user.UserStatsCategories
@@ -104,6 +106,15 @@ object AnilistUserMapper {
             avatarUrl = avatar?.large ?: "",
             profileBannerUrl = bannerImage
         )
+    }
+
+    fun ALUserPrivacy.toDomainPrivacy(): UserPrivacy {
+        return when (this) {
+            ALUserPrivacy.SEMI_PUBLIC -> UserPrivacy.SEMI_PUBLIC
+            ALUserPrivacy.PRIVATE -> UserPrivacy.PRIVATE
+            ALUserPrivacy.FOLLOWER_REQUESTS -> UserPrivacy.FOLLOWER_REQUESTS
+            else -> UserPrivacy.PUBLIC
+        }
     }
 
     fun ALMediaFollowingUser.toDomain(): UserShort {

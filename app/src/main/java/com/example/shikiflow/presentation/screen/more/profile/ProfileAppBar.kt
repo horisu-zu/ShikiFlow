@@ -1,9 +1,14 @@
 package com.example.shikiflow.presentation.screen.more.profile
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,9 +20,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
@@ -53,7 +58,9 @@ import com.example.shikiflow.presentation.common.DynamicTopAppBar
 import com.example.shikiflow.presentation.common.image.BaseImage
 import com.example.shikiflow.presentation.common.image.ImageType
 import com.example.shikiflow.presentation.common.foregroundGradient
-import com.example.shikiflow.presentation.common.shimmerEffect
+import com.example.shikiflow.presentation.common.mappers.UserMapper.displayValue
+import com.example.shikiflow.presentation.common.mappers.UserMapper.iconResource
+import com.example.shikiflow.utils.toIcon
 
 @Composable
 fun ProfileAppBar(
@@ -63,7 +70,7 @@ fun ProfileAppBar(
     scrollBehavior: TopAppBarScrollBehavior,
     statusBarsPadding: PaddingValues,
     navOptions: ProfileNavOptions,
-    onToggleFollow: (Boolean) -> Unit,
+    onToggleFollow: (Boolean, Boolean) -> Unit,
     modifier: Modifier = Modifier,
     backgroundColor: Color = MaterialTheme.colorScheme.background
 ) {
@@ -109,7 +116,7 @@ fun ProfileAppBar(
                 ) {
                     UserComponent(
                         userData = userData,
-                        userFollow = userFollow,
+                        isFollower = userFollow?.isFollower == true,
                         imageType = ImageType.Custom(
                             width = lerp(108.dp, 60.dp, progress),
                             aspectRatio = 1f,
@@ -187,20 +194,30 @@ fun ProfileAppBar(
                                 )
                             }
                         }
-                    } else if(authType == AuthType.ANILIST) {
-                        UserFollowComponent(
-                            isFollowing = userFollow?.isFollowing,
-                            modifier = Modifier
-                                .align(Alignment.Bottom)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(MaterialTheme.colorScheme.secondaryContainer)
-                                .then(
-                                    if (userFollow?.isFollowing == null) {
-                                        Modifier.shimmerEffect()
-                                    } else Modifier.clickable { onToggleFollow(userFollow.isFollowing) }
-                                )
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
+                    } else {
+                        AnimatedVisibility(
+                            visible = userFollow != null && authType == AuthType.ANILIST,
+                            enter = fadeIn() + slideInHorizontally(
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioNoBouncy,
+                                    stiffness = Spring.StiffnessMediumLow
+                                ),
+                                initialOffsetX = { it / 2 }
+                            ),
+                            exit = fadeOut() + slideOutHorizontally(
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioNoBouncy,
+                                    stiffness = Spring.StiffnessMediumLow
+                                ),
+                                targetOffsetX = { it / 2 }
+                            ),
+                            modifier = Modifier.align(Alignment.Bottom)
+                        ) {
+                            UserFollowComponent(
+                                userFollow = userFollow!!,
+                                onToggleFollow = onToggleFollow
+                            )
+                        }
                     }
                 }
             }
@@ -211,7 +228,7 @@ fun ProfileAppBar(
 @Composable
 private fun UserComponent(
     userData: BaseUser,
-    userFollow: UserFollow?,
+    isFollower: Boolean,
     imageType: ImageType,
     backgroundColor: Color,
     isScrolled: Boolean,
@@ -231,7 +248,7 @@ private fun UserComponent(
         Column(
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            if(userFollow?.isFollower == true) {
+            if(isFollower) {
                 AnimatedVisibility(
                     visible = !isScrolled,
                     enter = fadeIn(),
@@ -271,38 +288,44 @@ private fun UserComponent(
 
 @Composable
 private fun UserFollowComponent(
-    isFollowing: Boolean?,
+    userFollow: UserFollow,
+    onToggleFollow: (Boolean, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val rotationState by animateFloatAsState(
-        targetValue = if(isFollowing == true) 45f else 0f,
+        targetValue = if (userFollow.isFollowing) 45f else 0f,
         animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
     )
 
     Row(
-        modifier = modifier,
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .clickable {
+                val pair = when {
+                    userFollow.isFollowRequested == true -> false to true
+                    else -> userFollow.isFollowing to false
+                }
+
+                onToggleFollow(pair.first, pair.second)
+            }
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .animateContentSize(),
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.Start),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = Icons.Default.Add,
-            tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(
-                alpha = if(isFollowing == null) 0f else 1f
-            ),
-            contentDescription = null,
-            modifier = Modifier.rotate(rotationState)
+        userFollow.iconResource().toIcon(
+            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+            modifier = Modifier
+                .size(20.dp)
+                .rotate(rotationState)
         )
 
         Text(
-            text = when(isFollowing) {
-                true -> stringResource(R.string.profile_unfollow)
-                else -> stringResource(R.string.profile_follow)
-            },
+            text = stringResource(userFollow.displayValue()),
             style = MaterialTheme.typography.bodySmall.copy(
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(
-                    alpha = if(isFollowing == null) 0f else 1f
-                )
+                color = MaterialTheme.colorScheme.onSecondaryContainer
             )
         )
     }

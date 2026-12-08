@@ -1629,6 +1629,9 @@ type User {
     """If the authenticated user if following this user"""
     isFollowing: Boolean
 
+    """If the authenticated user has a pending request to follow this user"""
+    isFollowRequested: Boolean
+
     """If this user if following the authenticated user"""
     isFollower: Boolean
 
@@ -1662,6 +1665,9 @@ type User {
 
     """Custom donation badge text"""
     donatorBadge: String
+
+    """The user's account privacy setting"""
+    privacy: UserPrivacy
 
     """The user's moderator roles if they are a site moderator"""
     moderatorRoles: [ModRole]
@@ -3644,6 +3650,21 @@ type UserStudioStatistic {
     studio: Studio
 }
 
+"""User's account privacy setting"""
+enum UserPrivacy {
+    """Public user"""
+    PUBLIC
+
+    """Semi-Public user"""
+    SEMI_PUBLIC
+
+    """Private user"""
+    PRIVATE
+
+    """Only visible to followers the user has approved"""
+    FOLLOWER_REQUESTS
+}
+
 """Mod role enums"""
 enum ModRole {
     """An AniList administrator"""
@@ -5305,6 +5326,12 @@ type Mutation {
     """Toggle the un/following of a user"""
     ToggleFollow(
         """The id of the user to un/follow"""
+        userId: Int
+    ): User
+
+    """Withdraw the authenticated user's pending request to follow a user"""
+    CancelFollowRequest(
+        """The id of the user the request was sent to"""
         userId: Int
     ): User
 

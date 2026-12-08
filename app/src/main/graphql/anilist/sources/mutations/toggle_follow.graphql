@@ -3,5 +3,6 @@ mutation ToggleFollow(
 ) {
     ToggleFollow(userId: $userId) {
         isFollowing
+        isFollowRequested
     }
 }

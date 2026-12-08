@@ -218,7 +218,11 @@
     <string name="release_notes_auto_install_label">Install automatically after download is complete</string>
     <string name="release_notes_install_update">Install Update</string>
 
-    <string name="profile_screen_empty">%1$s\'s Profile is empty</string>
+    <string name="profile_screen_empty">%1$s\'s profile is empty</string>
+    <string name="profile_error_private">%1$s\'s profile is private</string>
+    <string name="profile_error_request_follow">
+        Only followers %1$s has approved can see their lists and activity. Send a follow request to ask for access.
+    </string>
     <string name="more_profile_compare">Compare</string>
 
     <string name="activity_planned_watch">Plans to watch</string>
@@ -483,6 +487,8 @@ f
     <string name="profile_favorites">Favorites</string>
     <string name="profile_unfollow">Unfollow</string>
     <string name="profile_follow">Follow</string>
+    <string name="profile_follow_requested">Follow Requested</string>
+    <string name="profile_request_follow">Request Follow</string>
     <string name="profile_follows_you">Follows You</string>
 
     <string name="favorite_staff">Staff</string>

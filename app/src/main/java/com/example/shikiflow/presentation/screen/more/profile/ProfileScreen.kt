@@ -1,14 +1,19 @@
 package com.example.shikiflow.presentation.screen.more.profile
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,13 +23,17 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.user.CurrentUser
 import com.example.shikiflow.domain.model.user.FavoriteCategory
+import com.example.shikiflow.domain.model.user.UserPrivacy
 import com.example.shikiflow.domain.model.user.UserShort
 import com.example.shikiflow.domain.model.user.UserStatsCategories.Companion.isEmpty
 import com.example.shikiflow.presentation.common.ConnectedButtonGroup
@@ -60,8 +69,8 @@ fun ProfileScreen(
             navOptions = navOptions,
             onPageChange = { index -> profileViewModel.setTab(index) },
             onProfileRefresh = { profileViewModel.onRefresh() },
-            onToggleFollow = { isFollowing ->
-                profileViewModel.toggleFollow(user.id, isFollowing)
+            onToggleFollow = { isFollowing, isFollowRequested ->
+                profileViewModel.toggleFollow(user.id, isFollowing, isFollowRequested)
             }
         )
     }
@@ -73,7 +82,7 @@ fun ProfileScreenContent(
     navOptions: ProfileNavOptions,
     onPageChange: (Int) -> Unit,
     onProfileRefresh: () -> Unit,
-    onToggleFollow: (Boolean) -> Unit,
+    onToggleFollow: (Boolean, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
@@ -96,109 +105,145 @@ fun ProfileScreenContent(
             )
         }
     ) { paddingValues ->
-        if(uiState.errorMessage != null) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                ErrorItem(
-                    message = uiState.errorMessage,
-                    buttonLabel = stringResource(R.string.common_retry),
-                    onButtonClick = { onProfileRefresh() }
+        val horizontalPadding = 12.dp
+        val sectionsList = retain(uiState.userStatsCategories) {
+            ProfileSectionType.getTabRows(uiState.userStatsCategories)
+        }
+
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(top = paddingValues.calculateTopPadding())
+        ) {
+            if(uiState.isLoading && uiState.userStatsCategories.isEmpty()) {
+                ConnectedButtonGroupPlaceholder(
+                    itemsCount = 3,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
                 )
-            }
-        } else {
-            val horizontalPadding = 12.dp
-            val sectionsList = retain(uiState.userStatsCategories) {
-                ProfileSectionType.getTabRows(uiState.userStatsCategories)
-            }
+            } else if(sectionsList.isNotEmpty()) {
+                ConnectedButtonGroup(
+                    items = sectionsList,
+                    selectedIndex = uiState.selectedTabIndex,
+                    onItemSelection = { index ->
+                        onPageChange(index)
+                    },
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
 
-            Column(
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(top = paddingValues.calculateTopPadding())
-            ) {
-                if(uiState.isLoading && uiState.userStatsCategories.isEmpty()) {
-                    ConnectedButtonGroupPlaceholder(
-                        itemsCount = 3,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
-                    )
-                } else if(sectionsList.isNotEmpty()) {
-                    ConnectedButtonGroup(
-                        items = sectionsList,
-                        selectedIndex = uiState.selectedTabIndex,
-                        onItemSelection = { index ->
-                            onPageChange(index)
-                        },
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-
-                    uiState.user?.let { userData ->
-                        when(sectionsList[uiState.selectedTabIndex].value) {
-                            ProfileSectionType.USER_STATS -> {
-                                UserStatsSection(
-                                    userData = userData,
-                                    typesList = uiState.userStatsCategories.scoreMediaTypes,
-                                    isCurrentUser = userData is CurrentUser,
-                                    horizontalPadding = horizontalPadding,
-                                    navOptions = navOptions
-                                )
-                            }
-                            ProfileSectionType.ACTIVITY -> {
-                                UserActivitySection(
-                                    userId = userData.id,
-                                    isRefreshEnabled = scrollBehavior.state.collapsedFraction == 0f,
-                                    horizontalPadding = horizontalPadding,
-                                    onRefresh = onProfileRefresh,
-                                    navOptions = navOptions
-                                )
-                            }
-                            ProfileSectionType.SOCIAL -> {
-                                SocialSection(
-                                    userId = userData.id,
-                                    socialCategories = uiState.userStatsCategories.socialCategories,
-                                    isRefreshEnabled = scrollBehavior.state.collapsedFraction == 0f,
-                                    horizontalPadding = horizontalPadding,
-                                    onRefresh = onProfileRefresh,
-                                    navOptions = navOptions
-                                )
-                            }
-                            ProfileSectionType.FAVORITES -> {
-                                FavoritesSection(
-                                    userId = userData.id,
-                                    favoriteCategories = uiState.userStatsCategories.favoriteCategories,
-                                    isRefreshEnabled = scrollBehavior.state.collapsedFraction == 0f,
-                                    horizontalPadding = horizontalPadding,
-                                    onRefresh = onProfileRefresh,
-                                    onFavoriteClick = { category, id ->
-                                        val detailsNavRoute = when(category) {
-                                            FavoriteCategory.ANIME -> AnimeDetails(id)
-                                            FavoriteCategory.MANGA -> MangaDetails(id)
-                                            FavoriteCategory.CHARACTER -> CharacterDetails(id)
-                                            else -> Staff(id)
-                                        }
-
-                                        navOptions.navigateToDetails(detailsNavRoute)
-                                    },
-                                    onStudioClick = { id, name ->
-                                        navOptions.navigateToDetails(Studio(id, name))
+                uiState.user?.let { userData ->
+                    when(sectionsList[uiState.selectedTabIndex].value) {
+                        ProfileSectionType.USER_STATS -> {
+                            UserStatsSection(
+                                userData = userData,
+                                typesList = uiState.userStatsCategories.scoreMediaTypes,
+                                isCurrentUser = userData is CurrentUser,
+                                horizontalPadding = horizontalPadding,
+                                navOptions = navOptions
+                            )
+                        }
+                        ProfileSectionType.ACTIVITY -> {
+                            UserActivitySection(
+                                userId = userData.id,
+                                isRefreshEnabled = scrollBehavior.state.collapsedFraction == 0f,
+                                horizontalPadding = horizontalPadding,
+                                onRefresh = onProfileRefresh,
+                                navOptions = navOptions
+                            )
+                        }
+                        ProfileSectionType.SOCIAL -> {
+                            SocialSection(
+                                userId = userData.id,
+                                socialCategories = uiState.userStatsCategories.socialCategories,
+                                isRefreshEnabled = scrollBehavior.state.collapsedFraction == 0f,
+                                horizontalPadding = horizontalPadding,
+                                onRefresh = onProfileRefresh,
+                                navOptions = navOptions
+                            )
+                        }
+                        ProfileSectionType.FAVORITES -> {
+                            FavoritesSection(
+                                userId = userData.id,
+                                favoriteCategories = uiState.userStatsCategories.favoriteCategories,
+                                isRefreshEnabled = scrollBehavior.state.collapsedFraction == 0f,
+                                horizontalPadding = horizontalPadding,
+                                onRefresh = onProfileRefresh,
+                                onFavoriteClick = { category, id ->
+                                    val detailsNavRoute = when(category) {
+                                        FavoriteCategory.ANIME -> AnimeDetails(id)
+                                        FavoriteCategory.MANGA -> MangaDetails(id)
+                                        FavoriteCategory.CHARACTER -> CharacterDetails(id)
+                                        else -> Staff(id)
                                     }
-                                )
-                            }
+
+                                    navOptions.navigateToDetails(detailsNavRoute)
+                                },
+                                onStudioClick = { id, name ->
+                                    navOptions.navigateToDetails(Studio(id, name))
+                                }
+                            )
                         }
                     }
-                } else {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        ErrorItem(
-                            message = stringResource(
-                                id = R.string.profile_screen_empty,
-                                uiState.user?.nickname ?: ""
-                            ),
-                            showFace = true
-                        )
+                }
+            } else {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    when (uiState.userFollow?.privacy in listOf(UserPrivacy.PRIVATE, UserPrivacy.FOLLOWER_REQUESTS)) {
+                        true -> {
+                            Column(
+                                modifier = modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 24.dp, vertical = 12.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Top)
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_lock),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(64.dp)
+                                )
+
+                                Text(
+                                    text = stringResource(
+                                        R.string.profile_error_private,
+                                        uiState.user?.nickname ?: ""
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        textAlign = TextAlign.Center,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                )
+
+                                if (uiState.userFollow?.privacy == UserPrivacy.FOLLOWER_REQUESTS) {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.profile_error_request_follow,
+                                            uiState.user?.nickname ?: ""
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            textAlign = TextAlign.Center,
+                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                        false -> {
+                            ErrorItem(
+                                message = uiState.errorMessage ?: stringResource(
+                                    id = R.string.profile_screen_empty,
+                                    uiState.user?.nickname ?: ""
+                                ),
+                                showFace = true,
+                                buttonLabel = uiState.errorMessage?.let { stringResource(R.string.common_retry) },
+                                onButtonClick = {
+                                    uiState.errorMessage?.let {
+                                        onProfileRefresh()
+                                    }
+                                }
+                            )
+                        }
                     }
                 }
             }

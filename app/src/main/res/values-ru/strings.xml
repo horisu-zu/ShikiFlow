@@ -65,6 +65,8 @@
     <string name="common_note">Заметка</string>
     <string name="common_default">По умолчанию</string>
     <string name="common_confirm">Подтвердить</string>
+    <string name="common_accept">Принять</string>
+    <string name="common_decline">Отклонить</string>
     <string name="common_add">Добавить</string>
     <string name="common_all">Все</string>
     <string name="common_update">Обновить</string>
@@ -207,6 +209,8 @@
 
     <string name="release_notes_install_update">Установить обновление</string>
     <string name="profile_screen_empty">Профиль %1$s пуст</string>
+    <string name="profile_error_private">Профиль %1$s\'s является приватным</string>
+    <string name="profile_error_request_follow">Только подписчики %1$s могут видеть его/её списки и активность. Отправьте запрос на подписку чтобы получить доступ.</string>
     <string name="more_profile_compare">Сравнить</string>
 
     <string name="activity_planned_watch">Планирует посмотреть</string>
@@ -446,6 +450,8 @@
 
     <string name="profile_favorites">Избранное</string>
     <string name="profile_follow">Подписаться</string>
+    <string name="profile_follow_requested">Запрос отправлен</string>
+    <string name="profile_request_follow">Отправить запрос</string>
     <string name="profile_follows_you">Ваш подписчик</string>
     <string name="favorite_staff">Персонал</string>
     <string name="favorite_studios">Студии</string>

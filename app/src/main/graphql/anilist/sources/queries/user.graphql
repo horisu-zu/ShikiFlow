@@ -346,6 +346,8 @@ query UserFollow(
 ) {
     User(id: $userId) {
         isFollowing
+        isFollowRequested
         isFollower
+        privacy
     }
 }

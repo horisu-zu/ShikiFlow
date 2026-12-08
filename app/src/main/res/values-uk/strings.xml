@@ -65,6 +65,8 @@
     <string name="common_note">Нотатка</string>
     <string name="common_default">За замовчуванням</string>
     <string name="common_confirm">Підтвердити</string>
+    <string name="common_accept">Прийняти</string>
+    <string name="common_decline">Відхилити</string>
     <string name="common_add">Додати</string>
     <string name="common_all">Усі</string>
     <string name="common_update">Оновити</string>
@@ -206,6 +208,8 @@
 
     <string name="release_notes_install_update">Встановити оновлення</string>
     <string name="profile_screen_empty">Профіль %1$s пустий</string>
+    <string name="profile_error_private">Профіль %1$s\'s є приватним</string>
+    <string name="profile_error_request_follow">Тільки підписники  %1$s можуть переглядати його/її списки та активність. Надішліть запит на підписку, щоб отримати доступ.</string>
     <string name="more_profile_compare">Порівняти</string>
 
     <string name="activity_planned_watch">Планує переглянути</string>
@@ -446,6 +450,8 @@
 
     <string name="profile_favorites">Обране</string>
     <string name="profile_follow">Підписатися</string>
+    <string name="profile_follow_requested">Запит надіслано</string>
+    <string name="profile_request_follow">Запросити підписку</string>
     <string name="profile_follows_you">Ваш підписник</string>
     <string name="favorite_staff">Персонал</string>
     <string name="favorite_studios">Студії</string>
@@ -1019,8 +1025,8 @@
     <string name="notification_type_media_submission_update_label">Статус заявки (тайтл)</string>
     <string name="notification_type_staff_submission_update_label">Статус заявки (персонал)</string>
     <string name="notification_type_character_submission_update_label">Статус заявки (персонаж)</string>
-    <string name="notification_type_follow_request_label">Фолоу-запит</string>
-    <string name="notification_type_follow_request_accepted_label">Прийняття фолоу-запиту</string>
+    <string name="notification_type_follow_request_label">Запит на підписку</string>
+    <string name="notification_type_follow_request_accepted_label">Прийняття запиту на підписку</string>
 
     <string name="notification_type_airing_description">Сповіщати про вихід нової серії аніме з вашого списку</string>
     <string name="notification_type_following_description">Сповіщати, коли на вас підписуються</string>
@@ -1042,8 +1048,8 @@
     <string name="notification_type_media_submission_update_description">Сповіщати про зміну статусу вашої заявки на тайтл</string>
     <string name="notification_type_staff_submission_update_description">Сповіщати про зміну статусу вашої заявки на персонал</string>
     <string name="notification_type_character_submission_update_description">Сповіщати про зміну статусу вашої заявки на персонажа</string>
-    <string name="notification_type_follow_request_description">Сповіщати про фолоу-запити</string>
-    <string name="notification_type_follow_request_accepted_description">Сповіщати про прийняття фолоу-запитів</string>
+    <string name="notification_type_follow_request_description">Сповіщати про запити на підписку</string>
+    <string name="notification_type_follow_request_accepted_description">Сповіщати про прийняття запитів на підписку</string>
 
     <string name="notification_type_airing_text">Вийшов епізод %1$d — %2$s</string>
     <string name="notification_type_following_text">Користувач %1$s підписався на вас</string>

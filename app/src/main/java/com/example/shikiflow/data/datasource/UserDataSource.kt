@@ -82,8 +82,9 @@ interface UserDataSource {
 
     suspend fun toggleFollow(
         userId: Int,
-        isFollowing: Boolean
-    ): DataResult<Boolean>
+        isFollowing: Boolean,
+        isFollowRequested: Boolean
+    ): DataResult<UserFollow>
 
     suspend fun answerFollowRequest(
         userId: Int,

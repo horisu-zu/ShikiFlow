@@ -103,11 +103,10 @@ class ProfileViewModel @Inject constructor(
             .distinctUntilChangedBy { state -> state.user?.id }
             .onEach { state ->
                 userRepository.getFollow(state.user?.id!!).let { result ->
-                    if(result is DataResult.Success) {
+                    if (result is DataResult.Success) {
                         mutableUiState.update { state ->
                             state.copy(
-                                userFollow = result.data,
-                                isRefreshingProfile = false
+                                userFollow = result.data
                             )
                         }
                     }
@@ -159,14 +158,19 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    fun toggleFollow(userId: Int, isFollowing: Boolean) {
+    fun toggleFollow(
+        userId: Int,
+        isFollowing: Boolean,
+        isFollowRequested: Boolean
+    ) {
         viewModelScope.launch {
-            userRepository.toggleFollow(userId, isFollowing).let { result ->
+            userRepository.toggleFollow(userId, isFollowing, isFollowRequested).let { result ->
                 if(result is DataResult.Success) {
                     mutableUiState.update { state ->
                         state.copy(
                             userFollow = state.userFollow?.copy(
-                                isFollowing = result.data
+                                isFollowing = result.data.isFollowing,
+                                isFollowRequested = result.data.isFollowRequested
                             )
                         )
                     }
@@ -174,126 +178,4 @@ class ProfileViewModel @Inject constructor(
             }
         }
     }
-
-    /*fun loadUserAnimeRates(
-        userId: Long,
-        isRefresh: Boolean = false
-    ) {
-        if (_isLoading.value) return
-
-        viewModelScope.launch {
-            _isLoading.value = true
-
-            if (isRefresh) {
-                currentPage = 1
-                _userAnimeTrack.value = emptyList()
-                _hasMorePages.value = true
-            }
-
-            val tempList = mutableListOf<ShortAnimeRate>()
-
-            try {
-                while (_hasMorePages.value) {
-                    val result = userRepository.getUserAnimeRates(
-                        userId = userId,
-                        page = currentPage,
-                        limit = 200
-                    )
-
-                    result.onSuccess { response ->
-                        tempList.addAll(response)
-                        _hasMorePages.value = response.size >= 200
-                        currentPage++
-                    }
-
-                    result.onFailure { error ->
-                        _hasMorePages.value = false
-                    }
-                }
-
-                _userAnimeTrack.value = tempList
-            } catch (e: Exception) {
-                _hasMorePages.value = false
-            } finally {
-                _isLoading.value = false
-            }
-        }
-    }
-
-    fun trackAllData() {
-        if (_isLoading.value) return
-
-        viewModelScope.launch {
-            _isLoading.value = true
-
-            val tempList = mutableListOf<ShortAnimeTracksQuery.UserRate?>()
-
-            try {
-                while (_hasMorePages.value) {
-                    val result = animeTracksRepository.getShortAnimeTracks(
-                        page = currentPage
-                    )
-
-                    result.onSuccess { response ->
-                        tempList.addAll(response.userRates)
-                        _hasMorePages.value = response.userRates.size >= 50
-                        currentPage++
-                    }
-
-                    result.onFailure { error ->
-                        _hasMorePages.value = false
-                    }
-                }
-
-                _userAnimeTrackData.value = tempList
-            } catch (e: Exception) {
-                _hasMorePages.value = false
-            } finally {
-                _isLoading.value = false
-            }
-        }
-    }*/
-
-    /*fun trackAllData() {
-        viewModelScope.launch {
-            _isLoading.value = true
-            val allTracks = mutableListOf<ShortAnimeTracksQuery.UserRate>()
-            var hasNextPage = true
-            var currentPage = 1
-
-            try {
-                while (hasNextPage) {
-                    val pageChunk = (currentPage..minOf(currentPage + 9, 100)).toList()
-
-                    val results = pageChunk.map { page ->
-                        async {
-                            animeTracksRepository.getShortAnimeTracks(page = page)
-                        }
-                    }.awaitAll()
-
-                    delay(500)
-
-                    val validResponses = results.filter { it.isSuccess }
-                        .mapNotNull { it.getOrNull() }
-                        .filter { it.userRates.isNotEmpty() }
-
-                    validResponses.forEach { response ->
-                        allTracks.addAll(response.userRates)
-                        if (!response.hasNextPage) {
-                            hasNextPage = false
-                        }
-                    }
-
-                    currentPage += 5
-                }
-
-                _userAnimeTrackData.value = allTracks
-
-            } catch (e: Exception) {
-                // Error Validation
-            } finally {
-                _isLoading.value = false
-            }
-        }
-    }*/
 }

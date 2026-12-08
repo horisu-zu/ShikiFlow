@@ -35,8 +35,7 @@ data class TracksFilters(
         fun TracksFilters.isDefaultValue(): Boolean {
             val filters = TracksFilters()
 
-            return query == filters.query &&
-                genres == filters.genres &&
+            return genres == filters.genres &&
                 tags == filters.tags &&
                 customLists == filters.customLists
         }

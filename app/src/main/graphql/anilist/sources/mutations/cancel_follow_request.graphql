@@ -1,0 +1,8 @@
+mutation CancelFollowRequest(
+    $userId: Int!
+) {
+    CancelFollowRequest(userId: $userId) {
+        isFollowing
+        isFollowRequested
+    }
+}
