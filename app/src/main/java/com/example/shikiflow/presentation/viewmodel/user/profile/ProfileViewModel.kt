@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
@@ -38,10 +37,10 @@ class ProfileViewModel @Inject constructor(
                 old.user?.id == new.user?.id && !new.isRefreshingStats
             }
             .flatMapLatest { state ->
-                flow {
-                    emit(DataResult.Loading)
-                    emit(userRepository.getUserStatsCategories(state.user!!.id, state.isRefreshingStats))
-                }
+                userRepository.getUserStatsCategories(
+                    userId = state.user!!.id,
+                    isRefresh = state.isRefreshingStats
+                )
             }
             .onEach { result ->
                 mutableUiState.update { state ->

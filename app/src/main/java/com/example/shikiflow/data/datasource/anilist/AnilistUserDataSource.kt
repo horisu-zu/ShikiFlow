@@ -131,17 +131,17 @@ class AnilistUserDataSource @Inject constructor(
     override suspend fun getUserStatsCategories(
         userId: Int,
         isRefresh: Boolean
-    ): DataResult<UserStatsCategories> {
+    ): Flow<DataResult<UserStatsCategories>> {
         val userStatsCategoriesQuery = UserStatsCategoriesQuery(userId)
 
         val response = apolloClient.query(userStatsCategoriesQuery)
             .fetchPolicy(
-                fetchPolicy = when(isRefresh) {
+                fetchPolicy = when (isRefresh) {
                     true -> FetchPolicy.NetworkFirst
                     false -> FetchPolicy.CacheFirst
                 }
             )
-            .execute()
+            .toFlow()
             .asDataResult { response ->
                 response.toDomain()
             }

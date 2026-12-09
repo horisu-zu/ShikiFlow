@@ -124,7 +124,7 @@ class UserRepositoryImpl @Inject constructor(
     override suspend fun getUserStatsCategories(
         userId: Int,
         isRefresh: Boolean
-    ): DataResult<UserStatsCategories> {
+    ): Flow<DataResult<UserStatsCategories>> {
         return withSourceSuspend(dataSource) { dataSource ->
             dataSource.getUserStatsCategories(userId, isRefresh)
         }

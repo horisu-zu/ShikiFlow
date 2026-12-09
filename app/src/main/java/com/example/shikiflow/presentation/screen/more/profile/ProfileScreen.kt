@@ -189,10 +189,13 @@ fun ProfileScreenContent(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    when (uiState.userFollow?.privacy in listOf(UserPrivacy.PRIVATE, UserPrivacy.FOLLOWER_REQUESTS)) {
+                    when (
+                        uiState.userFollow?.privacy == UserPrivacy.FOLLOWER_REQUESTS ||
+                        uiState.errorMessage?.contains("Not Found") == true
+                    ) {
                         true -> {
                             Column(
-                                modifier = modifier
+                                modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = 24.dp, vertical = 12.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -230,19 +233,24 @@ fun ProfileScreenContent(
                             }
                         }
                         false -> {
-                            ErrorItem(
-                                message = uiState.errorMessage ?: stringResource(
-                                    id = R.string.profile_screen_empty,
-                                    uiState.user?.nickname ?: ""
-                                ),
-                                showFace = true,
-                                buttonLabel = uiState.errorMessage?.let { stringResource(R.string.common_retry) },
-                                onButtonClick = {
-                                    uiState.errorMessage?.let {
-                                        onProfileRefresh()
-                                    }
+                            when (uiState.errorMessage) {
+                                null -> {
+                                    ErrorItem(
+                                        message = stringResource(
+                                            id = R.string.profile_screen_empty,
+                                            uiState.user?.nickname ?: ""
+                                        )
+                                    )
                                 }
-                            )
+                                else -> {
+                                    ErrorItem(
+                                        message = uiState.errorMessage,
+                                        showFace = true,
+                                        buttonLabel = stringResource(R.string.common_retry),
+                                        onButtonClick = { onProfileRefresh() }
+                                    )
+                                }
+                            }
                         }
                     }
                 }

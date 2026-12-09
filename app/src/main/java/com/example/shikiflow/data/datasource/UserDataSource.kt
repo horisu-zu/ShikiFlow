@@ -40,7 +40,7 @@ interface UserDataSource {
     suspend fun getUserStatsCategories(
         userId: Int,
         isRefresh: Boolean
-    ): DataResult<UserStatsCategories>
+    ): Flow<DataResult<UserStatsCategories>>
 
     fun getUserRates(userId: Int): Flow<DataResult<MediaTypeStats<OverviewStats>>>
 

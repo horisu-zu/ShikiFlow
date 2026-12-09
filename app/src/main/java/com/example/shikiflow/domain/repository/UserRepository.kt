@@ -53,7 +53,7 @@ interface UserRepository {
     suspend fun getUserStatsCategories(
         userId: Int,
         isRefresh: Boolean
-    ): DataResult<UserStatsCategories>
+    ): Flow<DataResult<UserStatsCategories>>
 
     fun getUserSocial(
         userId: Int,

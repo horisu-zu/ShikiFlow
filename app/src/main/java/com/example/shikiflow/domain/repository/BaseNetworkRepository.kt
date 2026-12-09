@@ -2,8 +2,10 @@ package com.example.shikiflow.domain.repository
 
 import com.apollographql.apollo.api.ApolloResponse
 import com.apollographql.apollo.api.Operation
+import com.apollographql.apollo.exception.ApolloException
 import com.apollographql.apollo.exception.ApolloHttpException
 import com.apollographql.apollo.exception.CacheMissException
+import com.apollographql.cache.normalized.cacheInfo
 import com.example.graphql.anilist.fragment.CommonPage
 import com.example.shikiflow.utils.result.DataResult
 import com.example.shikiflow.utils.result.PagedResult
@@ -24,7 +26,7 @@ import org.json.JSONObject
 abstract class BaseNetworkRepository {
     fun <D: Operation.Data, R> ApolloResponse<D>.asDataResult(
         transform: (D) -> R
-    ) = when {
+    ): DataResult<R> = when {
         data != null -> DataResult.Success(transform(data!!))
 
         hasErrors() -> {
@@ -34,19 +36,11 @@ abstract class BaseNetworkRepository {
         }
 
         exception != null -> {
-            val errorMessage = when (val ex = exception) {
-                is ApolloHttpException -> {
-                    val body = ex.body?.readUtf8() ?: ""
+            val ex = exception?.takeUnless { it is CacheMissException }
+                ?: cacheInfo?.networkException
+                ?: return DataResult.Loading
 
-                    JSONObject(body)
-                        .getJSONArray("errors")
-                        .getJSONObject(0)
-                        .getString("message")
-                }
-                else -> ex?.message ?: "Unknown Error"
-            }
-
-            DataResult.Error(message = errorMessage)
+            DataResult.Error(ex.toErrorMessage())
         }
 
         else -> DataResult.Loading
@@ -67,17 +61,7 @@ abstract class BaseNetworkRepository {
                 }
 
                 response.exception != null -> {
-                    val errorMessage = when (val ex = response.exception) {
-                        is ApolloHttpException -> {
-                            val body = ex.body?.readUtf8() ?: ""
-
-                            JSONObject(body)
-                                .getJSONArray("errors")
-                                .getJSONObject(0)
-                                .getString("message")
-                        }
-                        else -> ex?.message ?: "Unknown Error"
-                    }
+                    val errorMessage = response.exception?.toErrorMessage() ?: "Unknown Error"
 
                     DataResult.Error(message = errorMessage)
                 }
@@ -113,17 +97,7 @@ abstract class BaseNetworkRepository {
                 }
 
                 response.exception != null -> {
-                    val errorMessage = when (val ex = response.exception) {
-                        is ApolloHttpException -> {
-                            val body = ex.body?.readUtf8() ?: ""
-
-                            JSONObject(body)
-                                .getJSONArray("errors")
-                                .getJSONObject(0)
-                                .getString("message")
-                        }
-                        else -> ex?.message ?: "Unknown Error"
-                    }
+                    val errorMessage = response.exception?.toErrorMessage() ?: "Unknown Error"
 
                     PagedResult.Error(message = errorMessage)
                 }
@@ -133,6 +107,14 @@ abstract class BaseNetworkRepository {
         }
         .onStart { emit(PagedResult.Loading) }
         .catch { emit(PagedResult.Error(message = it.message ?: "Unknown Error")) }
+
+    private fun ApolloException.toErrorMessage(): String = when (this) {
+        is ApolloHttpException -> JSONObject(body?.readUtf8().orEmpty())
+            .getJSONArray("errors")
+            .getJSONObject(0)
+            .getString("message")
+        else -> message ?: "Unknown Error"
+    }
 
     fun <T : Operation.Data> ApolloResponse<T>.toResult(): Result<T> {
         if (hasErrors()) {

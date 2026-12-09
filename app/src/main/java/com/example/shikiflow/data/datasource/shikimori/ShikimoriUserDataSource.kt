@@ -100,8 +100,10 @@ class ShikimoriUserDataSource @Inject constructor(
     override suspend fun getUserStatsCategories(
         userId: Int,
         isRefresh: Boolean
-    ): DataResult<UserStatsCategories> {
-        return try {
+    ): Flow<DataResult<UserStatsCategories>> = flow {
+        emit(DataResult.Loading)
+
+        try {
             val (userRates, favorites, friends) = coroutineScope {
                 val userRates = async {
                     userApi.getUserRates(userId = userId.toLong())
@@ -120,9 +122,9 @@ class ShikimoriUserDataSource @Inject constructor(
 
             val userStatsCategories = mapUserStats(userRates, favorites, friends)
 
-            DataResult.Success(userStatsCategories)
+            emit(DataResult.Success(userStatsCategories))
         } catch (e: Exception) {
-            DataResult.Error(e.message ?: "Unknown Error")
+            emit(DataResult.Error(e.message ?: "Unknown Error"))
         }
     }
 

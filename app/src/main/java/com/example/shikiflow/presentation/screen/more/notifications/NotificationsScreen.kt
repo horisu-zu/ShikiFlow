@@ -1,5 +1,6 @@
 package com.example.shikiflow.presentation.screen.more.notifications
 
+import android.util.Log
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -187,8 +188,8 @@ fun NotificationsScreen(
                     }
                 }
 
-                LaunchedEffect(pagerState.currentPage, groupUiState.entries) {
-                    if (pagerState.currentPage == NotificationTypeGroup.ALL.ordinal && groupUiState.entries.isNotEmpty()) {
+                LaunchedEffect(pagerState.currentPage, groupUiState) {
+                    if (pagerState.currentPage == NotificationTypeGroup.ALL.ordinal && groupUiState.entries.isNotEmpty() && isAtListTop) {
                         notificationsViewModel.resetUnreadCount()
                     }
                 }
