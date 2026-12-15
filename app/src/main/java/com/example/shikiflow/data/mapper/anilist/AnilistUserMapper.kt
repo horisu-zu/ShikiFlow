@@ -295,8 +295,11 @@ object AnilistUserMapper {
         val socialCategories = mapOf(
             SocialCategory.FOLLOWINGS to (followingsPage?.following?.size ?: 0),
             SocialCategory.FOLLOWERS to (followersPage?.followers?.size ?: 0),
+            SocialCategory.MUTUAL_FOLLOWERS to (mutualFollowersPage?.mutualFollowers?.size ?: 0),
+            SocialCategory.FOLLOW_REQUESTS to (followRequestsPage?.followRequests?.size ?: 0),
             SocialCategory.THREADS to (threadsPage?.threads?.size ?: 0),
-            SocialCategory.COMMENTS to (commentsPage?.threadComments?.size ?: 0)
+            SocialCategory.THREAD_COMMENTS to (commentsPage?.threadComments?.size ?: 0),
+            SocialCategory.MESSAGES to (messagesPage?.messages?.size ?: 0)
         )
             .filter { it.value > 0 }
             .keys

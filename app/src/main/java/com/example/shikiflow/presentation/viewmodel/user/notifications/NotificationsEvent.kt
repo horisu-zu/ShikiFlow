@@ -6,7 +6,7 @@ interface NotificationsEvent {
     fun retry()
     fun refresh()
     fun loadMore()
-    fun answerFollowRequest(notificationId: Int, userId: Int, action: Boolean)
+    fun replyToFollowRequest(notificationId: Int, userId: Int, action: Boolean)
     fun setNotificationTypeGroup(typeGroup: NotificationTypeGroup)
     fun resetUnreadCount()
 }

@@ -6,12 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withLink
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.comment.EntityType
 import com.example.shikiflow.domain.model.notification.ActivityNotification
@@ -27,7 +24,9 @@ import com.example.shikiflow.domain.model.notification.SubmissionStatus
 import com.example.shikiflow.domain.model.notification.ThreadCommentNotification
 import com.example.shikiflow.domain.model.notification.ThreadNotification
 import com.example.shikiflow.domain.model.tracks.MediaType
+import com.example.shikiflow.utils.StringUtils.appendTemplate
 import com.example.shikiflow.utils.StringUtils.joinWithLast
+import com.example.shikiflow.utils.StringUtils.link
 
 object NotificationMapper {
     fun NotificationType.displayValue(): Int {
@@ -350,33 +349,4 @@ object NotificationMapper {
             annotatedText(resources, linkStyle, onEntityClick)
         }
     }
-
-    private val placeholder = Regex("%(\\d+)\\$[sd]")
-
-    private fun AnnotatedString.Builder.appendTemplate(
-        template: String,
-        vararg args: AnnotatedString.Builder.() -> Unit
-    ) {
-        var last = 0
-
-        placeholder.findAll(template).forEach { match ->
-            append(template.substring(last, match.range.first))
-            args[match.groupValues[1].toInt() - 1]()
-            last = match.range.last + 1
-        }
-
-        append(template.substring(last))
-    }
-
-    private fun AnnotatedString.Builder.link(
-        text: String,
-        style: SpanStyle,
-        onClick: () -> Unit,
-    ) = withLink(
-        LinkAnnotation.Clickable(
-            tag = text,
-            styles = TextLinkStyles(style),
-            linkInteractionListener = { onClick() },
-        )
-    ) { append(text) }
 }

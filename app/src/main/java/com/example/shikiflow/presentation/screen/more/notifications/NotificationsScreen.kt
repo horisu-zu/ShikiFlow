@@ -1,6 +1,5 @@
 package com.example.shikiflow.presentation.screen.more.notifications
 
-import android.util.Log
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -248,7 +247,7 @@ fun NotificationsScreen(
                                         navOptions.navigateByEntity(entityType, id)
                                     },
                                     onRequestActionClick = { notificationId, userId, action ->
-                                        notificationsViewModel.answerFollowRequest(notificationId, userId, action)
+                                        notificationsViewModel.replyToFollowRequest(notificationId, userId, action)
                                     }
                                 )
                             }

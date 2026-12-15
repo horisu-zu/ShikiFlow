@@ -24,9 +24,12 @@ import com.example.graphql.anilist.UserFavoriteMangaQuery
 import com.example.graphql.anilist.UserFavoriteStaffQuery
 import com.example.graphql.anilist.UserFavoriteStudiosQuery
 import com.example.graphql.anilist.UserFollowQuery
+import com.example.graphql.anilist.UserFollowRequestsQuery
 import com.example.graphql.anilist.UserFollowersQuery
 import com.example.graphql.anilist.UserFollowingsQuery
 import com.example.graphql.anilist.UserGenresQuery
+import com.example.graphql.anilist.UserMessagesQuery
+import com.example.graphql.anilist.UserMutualFollowersQuery
 import com.example.graphql.anilist.UserSearchQuery
 import com.example.graphql.anilist.UserStaffQuery
 import com.example.graphql.anilist.UserStatsCategoriesQuery
@@ -77,7 +80,9 @@ import com.example.shikiflow.domain.model.user.stats.TypeStat
 import com.example.shikiflow.domain.model.user.stats.MediaTypeStats
 import com.example.shikiflow.domain.model.user.stats.StaffStat
 import com.example.shikiflow.domain.model.user.UserStatsCategories
+import com.example.shikiflow.domain.model.user.social.FollowRequest
 import com.example.shikiflow.domain.model.user.social.Follower
+import com.example.shikiflow.domain.model.user.social.Message
 import com.example.shikiflow.domain.model.user.social.SocialCategory
 import com.example.shikiflow.domain.model.user.social.Thread
 import com.example.shikiflow.domain.model.user.social.UserSocial
@@ -400,8 +405,11 @@ class AnilistUserDataSource @Inject constructor(
         val result = when (socialCategory) {
             SocialCategory.FOLLOWINGS -> getUserFollowings(userId, page, limit)
             SocialCategory.FOLLOWERS -> getUserFollowers(userId, page, limit)
+            SocialCategory.MUTUAL_FOLLOWERS -> getUserMutualFollowers(userId, page, limit)
+            SocialCategory.FOLLOW_REQUESTS -> getUserFollowRequests(page, limit)
             SocialCategory.THREADS -> getUserThreads(userId, page, limit)
-            SocialCategory.COMMENTS -> getUserThreadComments(userId, page, limit)
+            SocialCategory.THREAD_COMMENTS -> getUserThreadComments(userId, page, limit)
+            SocialCategory.MESSAGES -> getUserMessages(userId, page, limit)
         }
 
         result.fold(
@@ -418,7 +426,7 @@ class AnilistUserDataSource @Inject constructor(
         )
     }
 
-    suspend fun getUserFollowings(
+    private suspend fun getUserFollowings(
         userId: Int,
         page: Int,
         limit: Int
@@ -442,14 +450,14 @@ class AnilistUserDataSource @Inject constructor(
         }
     }
 
-    suspend fun getUserFollowers(
+    private suspend fun getUserFollowers(
         userId: Int,
         page: Int,
         limit: Int
     ): Result<List<UserSocial>> {
-        val followingsQuery = UserFollowersQuery(page, limit, userId)
+        val followersQuery = UserFollowersQuery(page, limit, userId)
 
-        val response = apolloClient.query(followingsQuery)
+        val response = apolloClient.query(followersQuery)
             .fetchPolicy(FetchPolicy.NetworkFirst)
             .execute()
 
@@ -466,14 +474,63 @@ class AnilistUserDataSource @Inject constructor(
         }
     }
 
-    suspend fun getUserThreads(
+    private suspend fun getUserMutualFollowers(
+        userId: Int,
+        page: Int,
+        limit: Int
+    ): Result<List<Follower>> {
+        val mutualFollowersQuery = UserMutualFollowersQuery(page, limit, userId)
+
+        val response = apolloClient.query(mutualFollowersQuery)
+            .fetchPolicy(FetchPolicy.NetworkFirst)
+            .execute()
+
+        return response.toResult().map { data ->
+            data.Page
+                ?.mutualFollowers
+                ?.let { list ->
+                    list.mapNotNull { user ->
+                        user?.aLUserShort?.let { alUser ->
+                            Follower(alUser.toDomainUser())
+                        }
+                    }
+                } ?: emptyList()
+        }
+    }
+
+    private suspend fun getUserFollowRequests(
+        page: Int,
+        limit: Int
+    ): Result<List<FollowRequest>> {
+        val followRequestsQuery = UserFollowRequestsQuery(page, limit)
+
+        val response = apolloClient.query(followRequestsQuery)
+            .fetchPolicy(FetchPolicy.NetworkFirst)
+            .execute()
+
+        return response.toResult().map { data ->
+            data.Page
+                ?.followRequests
+                ?.let { list ->
+                    list.mapNotNull { user ->
+                        user?.aLUserShort?.let { alUser ->
+                            FollowRequest(
+                                user = alUser.toDomainUser()
+                            )
+                        }
+                    }
+                } ?: emptyList()
+        }
+    }
+
+    private suspend fun getUserThreads(
         userId: Int,
         page: Int,
         limit: Int
     ): Result<List<UserSocial>> {
-        val followingsQuery = UserThreadsQuery(page, limit, userId)
+        val threadsQuery = UserThreadsQuery(page, limit, userId)
 
-        val response = apolloClient.query(followingsQuery)
+        val response = apolloClient.query(threadsQuery)
             .fetchPolicy(FetchPolicy.NetworkFirst)
             .execute()
 
@@ -481,8 +538,8 @@ class AnilistUserDataSource @Inject constructor(
             data.Page
                 ?.threads
                 ?.let { list ->
-                    list.mapNotNull { user ->
-                        user?.aLThreadShort?.let { alThread ->
+                    list.mapNotNull { thread ->
+                        thread?.aLThreadShort?.let { alThread ->
                             Thread(alThread.toDomainThread())
                         }
                     }
@@ -490,14 +547,14 @@ class AnilistUserDataSource @Inject constructor(
         }
     }
 
-    suspend fun getUserThreadComments(
+    private suspend fun getUserThreadComments(
         userId: Int,
         page: Int,
         limit: Int
     ): Result<List<UserSocial>> {
-        val followingsQuery = UserThreadCommentsQuery(page, limit, userId)
+        val threadCommentsQuery = UserThreadCommentsQuery(page, limit, userId)
 
-        val response = apolloClient.query(followingsQuery)
+        val response = apolloClient.query(threadCommentsQuery)
             .fetchPolicy(FetchPolicy.NetworkFirst)
             .execute()
 
@@ -505,8 +562,34 @@ class AnilistUserDataSource @Inject constructor(
             data.Page
                 ?.threadComments
                 ?.let { list ->
-                    list.mapNotNull { user ->
-                        user?.aLThreadCommentWithHeader?.toDomain()
+                    list.mapNotNull { threadComment ->
+                        threadComment?.aLThreadCommentWithHeader?.toDomain()
+                    }
+                } ?: emptyList()
+        }
+    }
+
+    private suspend fun getUserMessages(
+        userId: Int,
+        page: Int,
+        limit: Int
+    ): Result<List<Message>> {
+        val messagesQuery = UserMessagesQuery(page, limit, userId)
+
+        val response = apolloClient.query(messagesQuery)
+            .fetchPolicy(FetchPolicy.NetworkFirst)
+            .execute()
+
+        return response.toResult().map { data ->
+            data.Page
+                ?.activities
+                ?.let { list ->
+                    list.mapNotNull { activity ->
+                        activity?.onMessageActivity?.aLMessageActivity?.let { aLMessageActivity ->
+                            Message(
+                                message = aLMessageActivity.toDomain()
+                            )
+                        }
                     }
                 } ?: emptyList()
         }
@@ -578,7 +661,7 @@ class AnilistUserDataSource @Inject constructor(
         }
     }
 
-    override suspend fun answerFollowRequest(
+    override suspend fun replyToFollowRequest(
         userId: Int,
         action: Boolean
     ): DataResult<Unit> {

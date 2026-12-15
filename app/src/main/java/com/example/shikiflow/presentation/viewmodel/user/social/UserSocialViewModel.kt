@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.shikiflow.domain.model.comment.ALComment
 import com.example.shikiflow.domain.model.thread.LikeableType
+import com.example.shikiflow.domain.model.user.social.FollowRequest
 import com.example.shikiflow.domain.model.user.social.SocialCategory
 import com.example.shikiflow.domain.model.user.social.ThreadComment
 import com.example.shikiflow.domain.repository.ActivityRepository
@@ -156,7 +157,7 @@ class UserSocialViewModel @Inject constructor(
             activityRepository.toggleLike(commentId, LikeableType.COMMENT).let { result ->
                 if (result is DataResult.Success) {
                     _uiState.update { state ->
-                        val items = state.categories.getValue(SocialCategory.COMMENTS).items
+                        val items = state.categories.getValue(SocialCategory.THREAD_COMMENTS).items
                         val index = items.indexOfFirst { userSocial ->
                             userSocial is ThreadComment && userSocial.comment.id == commentId
                         }
@@ -176,6 +177,31 @@ class UserSocialViewModel @Inject constructor(
                         }
 
                         state
+                    }
+                }
+            }
+        }
+    }
+
+    fun replyToFollowRequest(
+        userId: Int,
+        action: Boolean
+    ) {
+        viewModelScope.launch {
+            userRepository.replyToFollowRequest(userId, action).let { result ->
+                if (result is DataResult.Success) {
+                    _uiState.update { state ->
+                        state.updateCategory(SocialCategory.FOLLOW_REQUESTS) { category ->
+                            val index = category.items.indexOfFirst { item ->
+                                item is FollowRequest && item.user.id == userId
+                            }
+
+                            if (index != -1) {
+                                category.items.removeAt(index)
+                            }
+
+                            category
+                        }
                     }
                 }
             }

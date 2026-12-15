@@ -529,12 +529,17 @@
     <string name="stats_empty_label">Недостатньо даних для генерації статистики</string>
 
     <string name="days_hours">%1$dд %2$dг</string>
+
     <string name="social_category_followings">Підписки</string>
     <string name="social_category_followers">Підписники</string>
+    <string name="social_category_mutual_followers">Взаємні підписники</string>
+    <string name="social_category_follow_requests">Фолоу-запити</string>
     <string name="social_category_threads">Обговорення</string>
     <string name="social_category_thread_comments">Коментарі в обговореннях</string>
+    <string name="social_category_messages">Повідомлення</string>
 
     <string name="review_author_prefix">"Огляд від "</string>
+
     <string name="browse_type_trending_now">В тренді</string>
     <string name="browse_type_popular_this_season">Популярное в \\</string>
     <string name="profile_unfollow">Відписатися</string>

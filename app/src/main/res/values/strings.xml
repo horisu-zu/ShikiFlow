@@ -569,10 +569,15 @@ f
     <string name="stats_empty_label">Not enough data to generate the stats</string>
 
     <string name="days_hours">%1$dd %2$dh</string>
+    
     <string name="social_category_followings">Followings</string>
     <string name="social_category_followers">Followers</string>
+    <string name="social_category_mutual_followers">Mutual Followers</string>
+    <string name="social_category_follow_requests">Follow Requests</string>
     <string name="social_category_threads">Threads</string>
     <string name="social_category_thread_comments">Thread Comments</string>
+    <string name="social_category_messages">Messages</string>
+    
     <string name="review_author_prefix">"A Review By "</string>
 
     <string name="years_active_present">Present</string>

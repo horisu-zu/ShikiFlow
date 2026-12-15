@@ -39,7 +39,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.comment.CommentsScreenMode
+import com.example.shikiflow.domain.model.user.social.FollowRequest
 import com.example.shikiflow.domain.model.user.social.Follower
+import com.example.shikiflow.domain.model.user.social.Message
 import com.example.shikiflow.domain.model.user.social.SocialCategory
 import com.example.shikiflow.domain.model.user.social.Thread
 import com.example.shikiflow.domain.model.user.social.ThreadComment
@@ -49,10 +51,12 @@ import com.example.shikiflow.presentation.common.SnapFlingLazyRow
 import com.example.shikiflow.presentation.common.mappers.ProfileMapper.displayValue
 import com.example.shikiflow.presentation.common.player.LocalExoPlayerCache
 import com.example.shikiflow.presentation.common.player.rememberExoPlayerCache
+import com.example.shikiflow.presentation.screen.main.LocalTitleTypeController
 import com.example.shikiflow.presentation.screen.main.details.DetailsNavRoute
 import com.example.shikiflow.presentation.screen.main.details.common.ThreadItem
 import com.example.shikiflow.presentation.screen.main.details.common.ThreadItemPlaceholder
 import com.example.shikiflow.presentation.screen.more.profile.ProfileNavOptions
+import com.example.shikiflow.presentation.screen.more.profile.activity.ActivityItem
 import com.example.shikiflow.presentation.viewmodel.user.social.UserSocialViewModel
 import com.example.shikiflow.utils.LazyListUtils.onBottomReached
 import kotlinx.coroutines.launch
@@ -80,6 +84,7 @@ fun SocialSection(
     val scope = rememberCoroutineScope()
     val exoPlayerCache = rememberExoPlayerCache()
     val resources = LocalResources.current
+    val preferredTitleType = LocalTitleTypeController.current
 
     LaunchedEffect(userId) {
         userSocialViewModel.setUserId(userId)
@@ -172,6 +177,7 @@ fun SocialSection(
                             columns = when (category) {
                                 SocialCategory.FOLLOWINGS,
                                 SocialCategory.FOLLOWERS -> GridCells.Adaptive(180.dp)
+                                SocialCategory.FOLLOW_REQUESTS -> GridCells.Adaptive(320.dp)
                                 else -> GridCells.Fixed(1)
                             },
                             userScrollEnabled = !(categoryState.isLoading && categoryState.items.isEmpty()),
@@ -196,6 +202,18 @@ fun SocialSection(
                                                     navOptions.navigateToProfile(item.data)
                                                 }
                                                 .padding(horizontal = 8.dp, vertical = 6.dp)
+                                        )
+                                    }
+                                    is FollowRequest -> {
+                                        FollowRequestItem(
+                                            user = item.user,
+                                            onUserClick = { navOptions.navigateToProfile(item.user) },
+                                            onRequestActionClick = { userId, action ->
+                                                userSocialViewModel.replyToFollowRequest(userId, action)
+                                            },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .animateItem()
                                         )
                                     }
                                     is Thread -> {
@@ -234,6 +252,18 @@ fun SocialSection(
                                             }
                                         )
                                     }
+                                    is Message -> {
+                                        ActivityItem(
+                                            userActivity = item.message,
+                                            titleType = preferredTitleType,
+                                            currentUserId = uiState.currentUserId ?: 0,
+                                            onListActivityClick = { _, _ -> /**/ },
+                                            onEntityClick = { entityType, id ->
+                                                navOptions.navigateByEntity(entityType, id)
+                                            },
+                                            onLikeToggle = { /**/ }
+                                        )
+                                    }
                                 }
                             }
 
@@ -243,8 +273,11 @@ fun SocialSection(
                                         SocialCategory.THREADS -> {
                                             ThreadItemPlaceholder(itemIndex = index)
                                         }
-                                        SocialCategory.COMMENTS -> {
+                                        SocialCategory.THREAD_COMMENTS -> {
                                             ThreadCommentItemPlaceholder(itemIndex = index)
+                                        }
+                                        SocialCategory.FOLLOW_REQUESTS -> {
+                                            FollowRequestItemPlaceholder(itemIndex = index)
                                         }
                                         else -> {
                                             UserSocialItemPlaceholder(

@@ -104,7 +104,7 @@ interface UserRepository {
         isFollowRequested: Boolean
     ): DataResult<UserFollow>
 
-    suspend fun answerFollowRequest(
+    suspend fun replyToFollowRequest(
         userId: Int,
         action: Boolean
     ): DataResult<Unit>

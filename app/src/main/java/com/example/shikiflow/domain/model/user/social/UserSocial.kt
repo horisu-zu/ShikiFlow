@@ -3,11 +3,17 @@ package com.example.shikiflow.domain.model.user.social
 import com.example.shikiflow.domain.model.comment.Comment
 import com.example.shikiflow.domain.model.thread.ThreadShort
 import com.example.shikiflow.domain.model.user.UserShort
+import com.example.shikiflow.domain.model.user.activity.MessageActivity
 
 sealed interface UserSocial
 
 data class Follower(
     val data: UserShort
+): UserSocial
+
+//Waiting till devs add id and createdAt timestamp
+data class FollowRequest(
+    val user: UserShort
 ): UserSocial
 
 data class Thread(
@@ -17,4 +23,8 @@ data class Thread(
 data class ThreadComment(
     val thread: ThreadShort,
     val comment: Comment
+): UserSocial
+
+data class Message(
+    val message: MessageActivity
 ): UserSocial

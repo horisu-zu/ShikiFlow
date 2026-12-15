@@ -300,7 +300,7 @@ class ShikimoriUserDataSource @Inject constructor(
         }
     }
 
-    override suspend fun answerFollowRequest(
+    override suspend fun replyToFollowRequest(
         userId: Int,
         action: Boolean
     ): DataResult<Unit> { TODO("AniList API only") }

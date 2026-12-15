@@ -753,6 +753,21 @@ type Query {
         sort: [UserSort]
     ): User
 
+    """Mutual follower query"""
+    MutualFollower(
+        """User id to fetch mutual followers for"""
+        userId: Int!
+
+        """The order the results will be returned in"""
+        sort: [UserSort]
+    ): User
+
+    """Follow request query"""
+    FollowRequest: User
+
+    """Follow requests sent by the authenticated user"""
+    SentFollowRequest: User
+
     """Thread query"""
     Thread(
         """Filter by the thread id"""
@@ -1384,6 +1399,15 @@ type Page {
     ): [User]
     following(
         """User id of the follower/followed"""
+        userId: Int!
+
+        """The order the results will be returned in"""
+        sort: [UserSort]
+    ): [User]
+    followRequests: [User]
+    sentFollowRequests: [User]
+    mutualFollowers(
+        """User id to fetch mutual followers for"""
         userId: Int!
 
         """The order the results will be returned in"""

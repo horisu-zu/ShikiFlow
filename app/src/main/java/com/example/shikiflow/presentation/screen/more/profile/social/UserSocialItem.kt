@@ -38,7 +38,7 @@ fun UserSocialItem(
             model = user.avatarUrl,
             imageType = ImageType.Square(
                 width = 48.dp,
-                shape = RoundedCornerShape(18)
+                shape = RoundedCornerShape(16)
             )
         )
 
@@ -62,7 +62,7 @@ fun UserSocialItemPlaceholder(
     val indexValue = itemIndex % 3 + 1
     val imageType = ImageType.Square(
         width = 48.dp,
-        shape = RoundedCornerShape(18)
+        shape = RoundedCornerShape(16)
     )
 
     Row(

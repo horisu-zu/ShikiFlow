@@ -151,6 +151,16 @@ query UserStatsCategories(
             id
         }
     }
+    mutualFollowersPage: Page {
+        mutualFollowers(userId: $userId) {
+            id
+        }
+    }
+    followRequestsPage: Page {
+        followRequests {
+            id
+        }
+    }
     threadsPage: Page {
         threads(userId: $userId) {
             id
@@ -159,6 +169,13 @@ query UserStatsCategories(
     commentsPage: Page {
         threadComments(userId: $userId) {
             id
+        }
+    }
+    messagesPage: Page {
+        messages: activities(messengerId: $userId) {
+            ... on MessageActivity {
+                id
+            }
         }
     }
     User(id: $userId) {
@@ -300,6 +317,45 @@ query UserFollowers(
     Page(page: $page, perPage: $limit) {
         followers(userId: $userId) {
             ...ALUserShort
+        }
+    }
+}
+
+query UserMutualFollowers(
+    $page: Int!,
+    $limit: Int!,
+    $userId: Int!
+) {
+    Page(page: $page, perPage: $limit) {
+        mutualFollowers(userId: $userId) {
+            ...ALUserShort
+        }
+    }
+}
+
+query UserFollowRequests(
+    $page: Int!,
+    $limit: Int!,
+) {
+    Page(page: $page, perPage: $limit) {
+        followRequests {
+            id
+            ...ALUserShort
+            createdAt
+        }
+    }
+}
+
+query UserMessages(
+    $page: Int!,
+    $limit: Int!,
+    $userId: Int!
+) {
+    Page(page: $page, perPage: $limit) {
+        activities(messengerId: $userId) {
+            ... on MessageActivity {
+                ...ALMessageActivity
+            }
         }
     }
 }

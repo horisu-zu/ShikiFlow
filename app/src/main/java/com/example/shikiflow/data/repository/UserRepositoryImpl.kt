@@ -221,11 +221,11 @@ class UserRepositoryImpl @Inject constructor(
         dataSource.toggleFollow(userId, isFollowing, isFollowRequested)
     }
 
-    override suspend fun answerFollowRequest(
+    override suspend fun replyToFollowRequest(
         userId: Int,
         action: Boolean
     ): DataResult<Unit> = withSourceSuspend(dataSource) { dataSource ->
-        dataSource.answerFollowRequest(userId, action)
+        dataSource.replyToFollowRequest(userId, action)
     }
 
     override suspend fun setUserSettings(

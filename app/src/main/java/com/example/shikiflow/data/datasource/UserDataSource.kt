@@ -86,7 +86,7 @@ interface UserDataSource {
         isFollowRequested: Boolean
     ): DataResult<UserFollow>
 
-    suspend fun answerFollowRequest(
+    suspend fun replyToFollowRequest(
         userId: Int,
         action: Boolean
     ): DataResult<Unit>

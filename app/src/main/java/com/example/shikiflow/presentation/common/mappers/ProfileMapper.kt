@@ -147,8 +147,11 @@ object ProfileMapper {
         return when(this) {
             SocialCategory.FOLLOWINGS -> R.string.social_category_followings
             SocialCategory.FOLLOWERS -> R.string.social_category_followers
+            SocialCategory.MUTUAL_FOLLOWERS -> R.string.social_category_mutual_followers
+            SocialCategory.FOLLOW_REQUESTS -> R.string.social_category_follow_requests
             SocialCategory.THREADS -> R.string.social_category_threads
-            SocialCategory.COMMENTS -> R.string.social_category_thread_comments
+            SocialCategory.THREAD_COMMENTS -> R.string.social_category_thread_comments
+            SocialCategory.MESSAGES -> R.string.social_category_messages
         }
     }
 }

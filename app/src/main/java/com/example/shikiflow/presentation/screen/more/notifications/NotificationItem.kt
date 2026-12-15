@@ -584,9 +584,8 @@ private fun SubmissionNotificationItem(
                         onEntityClick(type, submissionNotification.contentId)
                     }
                 },
-                imageType = ImageType.Poster(
+                imageType = ImageType.Square(
                     width = 36.dp,
-                    aspectRatio = 1f,
                     shape = RoundedCornerShape(percent = 16)
                 )
             )
@@ -638,9 +637,8 @@ private fun FollowRequestNotificationItem(
             BaseImage(
                 model = followRequestNotification.user.avatarUrl,
                 onClick = { onEntityClick(EntityType.User(followRequestNotification.user), followRequestNotification.user.id) },
-                imageType = ImageType.Poster(
+                imageType = ImageType.Square(
                     width = 36.dp,
-                    aspectRatio = 1f,
                     shape = RoundedCornerShape(percent = 16)
                 )
             )

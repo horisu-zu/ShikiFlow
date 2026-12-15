@@ -3,7 +3,6 @@ package com.example.shikiflow.presentation.viewmodel.user.notifications
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.shikiflow.domain.model.notification.FollowingRequestNotification
-import com.example.shikiflow.domain.model.notification.NotificationType
 import com.example.shikiflow.domain.repository.NotificationRepository
 import com.example.shikiflow.domain.repository.SettingsRepository
 import com.example.shikiflow.domain.repository.UserRepository
@@ -140,13 +139,13 @@ class NotificationsViewModel @Inject constructor(
         }
     }
 
-    override fun answerFollowRequest(
+    override fun replyToFollowRequest(
         notificationId: Int,
         userId: Int,
         action: Boolean
     ) {
         viewModelScope.launch {
-            userRepository.answerFollowRequest(userId, action).let { result ->
+            userRepository.replyToFollowRequest(userId, action).let { result ->
                 if (result is DataResult.Success) {
                     listOf(NotificationTypeGroup.ALL, NotificationTypeGroup.FOLLOWS).forEach { typeGroup ->
                         updateSection(typeGroup) { section ->

@@ -1,5 +1,12 @@
 package com.example.shikiflow.utils
 
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.withLink
+import kotlin.sequences.forEach
+
 object StringUtils {
     fun String.stripHtml(): String {
         if (isEmpty()) return this
@@ -47,4 +54,33 @@ object StringUtils {
         1 -> first()
         else -> dropLast(1).joinToString(separator) + lastSeparator + last()
     }
+
+    private val placeholder = Regex("%(\\d+)\\$[sd]")
+
+    fun AnnotatedString.Builder.appendTemplate(
+        template: String,
+        vararg args: AnnotatedString.Builder.() -> Unit
+    ) {
+        var last = 0
+
+        placeholder.findAll(template).forEach { match ->
+            append(template.substring(last, match.range.first))
+            args[match.groupValues[1].toInt() - 1]()
+            last = match.range.last + 1
+        }
+
+        append(template.substring(last))
+    }
+
+    fun AnnotatedString.Builder.link(
+        text: String,
+        style: SpanStyle,
+        onClick: () -> Unit,
+    ) = withLink(
+        LinkAnnotation.Clickable(
+            tag = text,
+            styles = TextLinkStyles(style),
+            linkInteractionListener = { onClick() },
+        )
+    ) { append(text) }
 }
