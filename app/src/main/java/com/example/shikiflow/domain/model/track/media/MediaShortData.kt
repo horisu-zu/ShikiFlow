@@ -16,7 +16,7 @@ data class MediaShortData(
     val title: MediaTitle,
     val synonyms: List<String>?,
     val mediaType: MediaType,
-    val kind: MediaFormat?,
+    val format: MediaFormat?,
     val score: Float?,
     val status: MediaStatus?,
     val totalCount: Int?,

@@ -72,6 +72,7 @@ fun BrowseCardItem(
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 2
             )
+
             Text(
                 text = listOfNotNull(
                     browseItem.mediaFormat?.displayValue()?.let { formatRes ->
@@ -81,7 +82,9 @@ fun BrowseCardItem(
                         stringResource(id = R.string.media_score, score)
                     }
                 ).joinToString(" • "),
-                style = MaterialTheme.typography.labelSmall
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+                )
             )
         }
     }

@@ -86,7 +86,7 @@ fun AnimeTrackItem(
                     userRate.shortData.status?.let { mediaStatus ->
                         append(stringResource(id = mediaStatus.displayValue()))
                     }
-                    userRate.shortData.kind?.displayValue()?.let { formatRes ->
+                    userRate.shortData.format?.displayValue()?.let { formatRes ->
                         append(" • ")
                         append(stringResource(id = formatRes))
                     }

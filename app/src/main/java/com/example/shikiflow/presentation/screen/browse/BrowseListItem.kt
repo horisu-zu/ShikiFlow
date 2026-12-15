@@ -95,7 +95,9 @@ fun BrowseAnimeListItem(
                         stringResource(id = R.string.media_score, score)
                     }
                 ).joinToString(" • "),
-                style = MaterialTheme.typography.labelSmall
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+                )
             )
 
             browseItem.nextEpisodeAt?.let { nextEpisodeInstant ->
@@ -283,7 +285,9 @@ fun BrowseMangaListItem(
                         stringResource(id = R.string.media_score, score)
                     }
                 ).joinToString(" • "),
-                style = MaterialTheme.typography.labelSmall
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+                )
             )
 
             if (browseItem.publishers.isNotEmpty()) {

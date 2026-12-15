@@ -82,7 +82,7 @@ class UpcomingNotificationHandler @Inject constructor(
                 group = UPCOMING_GROUP_ID,
                 title = media.title.preferred(titleType),
                 text = buildString {
-                    when (media.kind) {
+                    when (media.format) {
                         MediaFormat.TV -> append(resources.getString(R.string.airing_premiere_tv_notification_label))
                         else -> append(resources.getString(R.string.airing_premiere_notification_label))
                     }

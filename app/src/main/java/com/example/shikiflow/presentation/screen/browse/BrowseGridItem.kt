@@ -2,7 +2,6 @@ package com.example.shikiflow.presentation.screen.browse
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.browse.BrowseMedia
 import com.example.shikiflow.domain.model.media_details.MediaTitle.Companion.preferred
@@ -39,23 +38,27 @@ fun BrowseGridItem(
     onItemClick: (Int, MediaType) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val mutableInteractionSource = remember { MutableInteractionSource() }
+    val cornerShape = 12.dp
+    val textHorizontalPadding = 2.dp
 
     Column(
         modifier = modifier
-            .fillMaxWidth()
-            .clickable(
-                interactionSource = mutableInteractionSource,
-                indication = null,
-                onClick = { onItemClick(browseItem.id, browseItem.mediaType) }
+            .clip(
+                shape = RoundedCornerShape(
+                    topStart = cornerShape,
+                    topEnd = cornerShape,
+                    bottomStart = 4.dp,
+                    bottomEnd = 4.dp
+                )
             )
+            .clickable{ onItemClick(browseItem.id, browseItem.mediaType) }
     ) {
         BrowseCoverItem(
             posterUrl = browseItem.posterUrl,
             mediaType = browseItem.mediaType,
             userRateStatus = browseItem.userRateStatus,
             coverWidth = Int.MAX_VALUE.dp,
-            cornerShape = 12.dp
+            cornerShape = cornerShape
         )
 
         Text(
@@ -63,22 +66,50 @@ fun BrowseGridItem(
             style = MaterialTheme.typography.labelSmall,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
-            modifier = Modifier.padding(top = 4.dp)
+            modifier = Modifier.padding(
+                top = 4.dp,
+                start = textHorizontalPadding,
+                end = textHorizontalPadding
+            )
         )
 
-        Text(
-            text = listOfNotNull(
-                browseItem.mediaFormat?.let { mediaFormat ->
-                    stringResource(id = mediaFormat.displayValue())
-                },
-                browseItem.score
-                    ?.takeIf { it != 0.0f }
-                    ?.let { score ->
-                        stringResource(id = R.string.media_score, score)
-                    }
-            ).joinToString(" • "),
-            style = MaterialTheme.typography.labelSmall
-        )
+        Row(
+            modifier = Modifier.padding(
+                bottom = 2.dp,
+                start = textHorizontalPadding,
+                end = textHorizontalPadding
+            ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val textStyle = MaterialTheme.typography.labelSmall.copy(
+                fontSize = 10.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+            )
+
+            browseItem.mediaFormat?.let { mediaFormat ->
+                Text(
+                    text = stringResource(id = mediaFormat.displayValue()),
+                    style = textStyle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+            }
+
+            browseItem.score
+                ?.takeIf { it != 0.0f }
+                ?.let { score ->
+                    Text(
+                        text = buildString {
+                            if (browseItem.mediaFormat != null) {
+                                append(" • ")
+                            }
+                            append(stringResource(id = R.string.media_score, score))
+                        },
+                        style = textStyle
+                    )
+                }
+        }
     }
 }
 

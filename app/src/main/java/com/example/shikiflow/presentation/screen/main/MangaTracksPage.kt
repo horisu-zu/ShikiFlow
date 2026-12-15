@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -235,23 +236,42 @@ fun MangaTrackItem(
             )
         )
 
-        Text(
-            text = listOfNotNull(
-                trackItem.shortData.kind?.let {
-                    stringResource(id = it.displayValue())
-                },
-                trackItem.shortData.score?.let { score ->
-                    stringResource(id = R.string.media_score, score)
-                }
-            ).joinToString(" • "),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 10.sp
-            ),
+        Row(
             modifier = Modifier.padding(
                 start = textHorizontalPadding,
                 end = textHorizontalPadding,
                 bottom = 2.dp
+            ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val textStyle = MaterialTheme.typography.labelSmall.copy(
+                fontSize = 10.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
             )
-        )
+
+            trackItem.shortData.format?.let { mediaFormat ->
+                Text(
+                    text = stringResource(id = mediaFormat.displayValue()),
+                    style = textStyle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+            }
+
+            trackItem.shortData.score
+                ?.takeIf { it != 0.0f }
+                ?.let { score ->
+                    Text(
+                        text = buildString {
+                            if (trackItem.shortData.format != null) {
+                                append(" • ")
+                            }
+                            append(stringResource(id = R.string.media_score, score))
+                        },
+                        style = textStyle
+                    )
+                }
+        }
     }
 }
