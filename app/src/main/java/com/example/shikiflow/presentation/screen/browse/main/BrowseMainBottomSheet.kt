@@ -36,7 +36,7 @@ import com.example.shikiflow.presentation.common.mappers.SortMapper.displayValue
 import com.example.shikiflow.domain.model.settings.BrowseUiMode
 import com.example.shikiflow.presentation.common.mappers.SettingsMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.SettingsMapper.iconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

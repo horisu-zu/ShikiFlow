@@ -38,7 +38,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.example.shikiflow.presentation.navigation.BottomNavItem
-import com.example.shikiflow.utils.toIcon
 
 @Composable
 fun CustomNavigationSuiteScaffold(

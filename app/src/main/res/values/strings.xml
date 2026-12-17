@@ -81,7 +81,7 @@
 
     <string name="settings_language_label">Language</string>
     <string name="settings_language_system">System</string>
-    <string name="settings_language_select">Select Locale</string>
+    <string name="settings_language_select">Select Language</string>
 
     <string name="settings_preferred_title_type">Preferred Title Type</string>
     <string name="settings_preferred_title_type_desc">"Select Preferred Title Type that will be applied for media titles, characters, staff, genres, etc     "</string>

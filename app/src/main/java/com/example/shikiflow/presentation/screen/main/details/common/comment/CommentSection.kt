@@ -40,7 +40,7 @@ import com.example.shikiflow.presentation.common.player.rememberExoPlayerCache
 import com.example.shikiflow.presentation.common.shimmerEffect
 import com.example.shikiflow.presentation.screen.main.details.MediaNavOptions
 import com.example.shikiflow.presentation.viewmodel.comment.section.CommentSectionViewModel
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 @Composable
 fun CommentSection(

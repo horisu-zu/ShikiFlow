@@ -2,7 +2,7 @@ package com.example.shikiflow.presentation.common.mappers
 
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.media_details.MediaSeasonEnum
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object SeasonMapper {
     fun determineSeason(month: Int?): Int? {

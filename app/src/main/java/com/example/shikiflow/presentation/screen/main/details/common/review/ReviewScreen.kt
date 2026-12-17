@@ -77,8 +77,8 @@ import com.example.shikiflow.presentation.screen.main.LocalTitleTypeController
 import com.example.shikiflow.presentation.screen.main.details.MediaNavOptions
 import com.example.shikiflow.presentation.viewmodel.media.review.ReviewViewModel
 import com.example.shikiflow.utils.Converter.formatInstant
-import com.example.shikiflow.utils.IconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.IconResource
+import com.example.shikiflow.presentation.common.toIcon
 import com.materialkolor.ktx.harmonize
 
 @Composable

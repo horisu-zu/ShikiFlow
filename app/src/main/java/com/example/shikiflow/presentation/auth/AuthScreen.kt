@@ -31,7 +31,7 @@ import com.example.shikiflow.presentation.common.FeaturesGroup
 import com.example.shikiflow.presentation.common.mappers.AuthTypeMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.AuthTypeMapper.iconResource
 import com.example.shikiflow.presentation.viewmodel.auth.AuthViewModel
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import com.example.shikiflow.utils.WebIntent.openActionView
 
 @Composable

@@ -47,7 +47,7 @@ import com.example.shikiflow.presentation.common.TextWithIcon
 import com.example.shikiflow.presentation.common.mappers.GenreMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.TagMapper.displayValue
 import com.example.shikiflow.presentation.screen.browse.main.GenreType.Companion.tabRowItem
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable

@@ -50,7 +50,7 @@ import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.displ
 import com.example.shikiflow.presentation.common.mappers.SettingsMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.SettingsMapper.iconResource
 import com.example.shikiflow.utils.Converter
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import com.example.shikiflow.utils.LocaleUtils
 import com.example.shikiflow.utils.LocaleUtils.getAvailableLocales
 import com.example.shikiflow.utils.ThemeMode

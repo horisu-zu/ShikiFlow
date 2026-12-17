@@ -3,7 +3,7 @@ package com.example.shikiflow.presentation.common.mappers
 import androidx.compose.ui.graphics.Color
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.auth.AuthType
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object AuthTypeMapper {
     fun AuthType.displayValue(): Int {

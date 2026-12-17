@@ -45,8 +45,8 @@ import com.example.shikiflow.presentation.common.shimmerEffect
 import com.example.shikiflow.presentation.screen.main.details.common.comment.CommentUserComponent
 import com.example.shikiflow.presentation.screen.main.details.common.comment.LikeComponent
 import com.example.shikiflow.utils.Converter.convertInstantToString
-import com.example.shikiflow.utils.IconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.IconResource
+import com.example.shikiflow.presentation.common.toIcon
 
 @Composable
 fun ActivityItem(

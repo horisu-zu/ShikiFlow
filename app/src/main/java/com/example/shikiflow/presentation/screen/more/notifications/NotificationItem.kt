@@ -58,7 +58,7 @@ import com.example.shikiflow.presentation.common.mappers.NotificationMapper.anno
 import com.example.shikiflow.presentation.common.shimmerEffect
 import com.example.shikiflow.presentation.screen.main.details.common.comment.CompactUserItem
 import com.example.shikiflow.utils.Converter
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 @Composable
 fun NotificationItem(

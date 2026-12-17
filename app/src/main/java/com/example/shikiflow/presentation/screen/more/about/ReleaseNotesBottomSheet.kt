@@ -43,7 +43,7 @@ import com.example.shikiflow.presentation.viewmodel.more.about.AboutEvent
 import com.example.shikiflow.presentation.viewmodel.more.about.UpdateState
 import com.example.shikiflow.utils.Converter
 import com.example.shikiflow.utils.Converter.formatFileSize
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)

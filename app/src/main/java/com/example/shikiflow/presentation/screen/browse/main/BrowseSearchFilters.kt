@@ -63,7 +63,7 @@ import com.example.shikiflow.presentation.common.mappers.SortMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.TagMapper.displayValue
 import com.example.shikiflow.presentation.viewmodel.browse.search.BrowseSearchEvent
 import com.example.shikiflow.utils.DateUtils
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 
 @Composable
 fun BrowseSearchFilters(

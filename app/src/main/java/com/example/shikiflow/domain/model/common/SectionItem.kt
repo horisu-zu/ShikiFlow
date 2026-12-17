@@ -1,6 +1,6 @@
 package com.example.shikiflow.domain.model.common
 
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 sealed class SectionItem {
     data class Expanded(

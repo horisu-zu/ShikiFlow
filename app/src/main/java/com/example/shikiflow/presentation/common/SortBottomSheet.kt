@@ -59,7 +59,6 @@ import com.example.shikiflow.presentation.common.mappers.TagMapper.displayValue
 import com.example.shikiflow.presentation.screen.main.TracksFilterType
 import com.example.shikiflow.presentation.screen.main.TracksFilterType.Companion.tabRowItem
 import com.example.shikiflow.presentation.viewmodel.anime.tracks.search.TracksFilters
-import com.example.shikiflow.utils.IconResource
 
 data class SortConfig<T : SortType>(
     val options: List<T>,

@@ -79,7 +79,7 @@ import com.example.shikiflow.presentation.common.mappers.MarkdownFormatMapper.ic
 import com.example.shikiflow.presentation.viewmodel.comment.editor.CommentEditorUiState
 import com.example.shikiflow.presentation.viewmodel.comment.editor.CommentEditorViewModel
 import com.example.shikiflow.presentation.viewmodel.comment.editor.UploadMediaState
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

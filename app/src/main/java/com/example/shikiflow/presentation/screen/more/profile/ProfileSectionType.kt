@@ -5,7 +5,7 @@ import androidx.compose.material.icons.filled.Star
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.user.UserStatsCategories
 import com.example.shikiflow.presentation.common.TabRowItem
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 enum class ProfileSectionType {
     USER_STATS,

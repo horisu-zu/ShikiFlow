@@ -86,7 +86,6 @@ import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.value
 import com.example.shikiflow.presentation.common.mappers.UserRateIconProvider.icon
 import com.example.shikiflow.presentation.common.mappers.UserRateStatusMapper.mapStatus
 import com.example.shikiflow.utils.Converter
-import com.example.shikiflow.utils.toIcon
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import kotlin.time.Instant

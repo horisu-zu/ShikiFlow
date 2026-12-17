@@ -54,7 +54,7 @@ import com.example.shikiflow.presentation.common.TextWithIcon
 import com.example.shikiflow.presentation.common.shimmerEffect
 import com.example.shikiflow.presentation.viewmodel.manga.read.translations.MangaChapterTranslationViewModel
 import com.example.shikiflow.utils.FlagConverter
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import com.example.shikiflow.utils.WebIntent
 
 @OptIn(ExperimentalMaterial3Api::class)

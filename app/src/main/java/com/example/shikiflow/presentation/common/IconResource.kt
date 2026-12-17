@@ -1,4 +1,4 @@
-package com.example.shikiflow.utils
+package com.example.shikiflow.presentation.common
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor

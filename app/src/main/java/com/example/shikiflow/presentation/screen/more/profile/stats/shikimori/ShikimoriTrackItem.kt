@@ -28,8 +28,8 @@ import com.example.shikiflow.presentation.common.HorizontalStatsBar
 import com.example.shikiflow.presentation.common.VerticalBarsChart
 import com.example.shikiflow.presentation.common.mappers.ColorMapper.color
 import com.example.shikiflow.presentation.common.mappers.UserRateStatusMapper.mapStatus
-import com.example.shikiflow.utils.IconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.IconResource
+import com.example.shikiflow.presentation.common.toIcon
 
 @Composable
 fun ShikimoriTrackItem(

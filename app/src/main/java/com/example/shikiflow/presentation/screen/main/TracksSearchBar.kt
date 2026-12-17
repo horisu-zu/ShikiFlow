@@ -47,7 +47,7 @@ import com.example.shikiflow.domain.model.tracks.MediaType
 import com.example.shikiflow.presentation.common.mappers.MediaTypeMapper.iconResource
 import com.example.shikiflow.presentation.screen.MainNavOptions
 import com.example.shikiflow.presentation.screen.main.details.DetailsNavRoute
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 import kotlinx.coroutines.launch
 
 @OptIn(

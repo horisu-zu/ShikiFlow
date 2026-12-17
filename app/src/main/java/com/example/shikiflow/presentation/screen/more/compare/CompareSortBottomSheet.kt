@@ -54,7 +54,7 @@ import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.value
 import com.example.shikiflow.presentation.screen.browse.main.GenreType
 import com.example.shikiflow.presentation.screen.browse.main.GenreType.Companion.tabRowItem
 import com.example.shikiflow.presentation.viewmodel.user.compare.CompareMediaFilters
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlin.time.Duration.Companion.milliseconds

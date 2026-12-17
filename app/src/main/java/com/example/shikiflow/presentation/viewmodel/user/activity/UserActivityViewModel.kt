@@ -2,7 +2,6 @@ package com.example.shikiflow.presentation.viewmodel.user.activity
 
 import androidx.lifecycle.viewModelScope
 import com.example.shikiflow.domain.model.thread.LikeableType
-import com.example.shikiflow.domain.model.user.activity.ActivityType
 import com.example.shikiflow.domain.model.user.activity.UserActivityMapper.updateLike
 import com.example.shikiflow.domain.repository.ActivityRepository
 import com.example.shikiflow.domain.repository.SettingsRepository

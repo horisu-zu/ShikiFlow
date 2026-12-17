@@ -72,7 +72,7 @@ import com.example.shikiflow.presentation.common.mappers.DateMapper.untilNextEpi
 import com.example.shikiflow.presentation.common.mappers.SeasonMapper.determineSeason
 import com.example.shikiflow.utils.Converter.formatInstant
 import com.example.shikiflow.utils.DateUtils.calculateDuration
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 import kotlinx.coroutines.delay
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes

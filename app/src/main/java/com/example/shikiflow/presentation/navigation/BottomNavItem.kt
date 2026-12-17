@@ -6,7 +6,7 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.navigation3.runtime.NavKey
 import com.example.shikiflow.R
 import com.example.shikiflow.presentation.screen.MainNavRoute
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 sealed class BottomNavItem(
     val title: Int,

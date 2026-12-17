@@ -5,7 +5,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DateRange
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.browse.BrowseType
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object BrowseTypeMapper {
     fun BrowseType.displayValue(): Int {

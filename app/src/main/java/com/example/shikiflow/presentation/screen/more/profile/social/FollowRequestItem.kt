@@ -5,10 +5,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -19,19 +22,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.times
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.user.UserShort
 import com.example.shikiflow.presentation.common.TextWithIcon
 import com.example.shikiflow.presentation.common.image.BaseImage
 import com.example.shikiflow.presentation.common.image.ImageType
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.shimmerEffect
+import com.example.shikiflow.presentation.common.IconResource
 import com.example.shikiflow.utils.StringUtils.appendTemplate
 import com.example.shikiflow.utils.StringUtils.link
 
@@ -42,7 +46,6 @@ fun FollowRequestItem(
     onRequestActionClick: (Int, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val resources = LocalResources.current
     val linkStyle = SpanStyle(
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.primary
@@ -70,7 +73,7 @@ fun FollowRequestItem(
             Text(
                 text = buildAnnotatedString {
                     appendTemplate(
-                        template = resources.getString(R.string.notification_type_follow_request_text),
+                        template = stringResource(R.string.notification_type_follow_request_text),
                         { link(user.nickname, linkStyle) {
                             onUserClick()
                         } }
@@ -132,11 +135,66 @@ fun FollowRequestItemPlaceholder(
     itemIndex: Int,
     modifier: Modifier = Modifier
 ) {
-    val indexValue = itemIndex % 3 + 1
-    val imageType = ImageType.Square(
-        width = 48.dp,
-        shape = RoundedCornerShape(16)
-    )
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(all = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start)
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(36.dp)
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(percent = 16))
+                    .shimmerEffect()
+            )
 
+            FlowRow(
+                maxLines = 2,
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                repeat(5) { index ->
+                    val indexValue = index % 5 + 1
+                    val itemWidth = when {
+                        index == 0 -> 64.dp - itemIndex * 8.dp
+                        indexValue <= 3 -> 80.dp - indexValue * 16.dp
+                        else -> 16.dp + indexValue * 12.dp
+                    }
 
+                    Box(
+                        modifier = Modifier
+                            .width(itemWidth)
+                            .height(MaterialTheme.typography.bodySmall.lineHeight.value.dp)
+                            .clip(RoundedCornerShape(percent = 32))
+                            .shimmerEffect()
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .background(MaterialTheme.colorScheme.background)
+                .padding(all = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
+        ) {
+            repeat(2) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(32.dp)
+                        .clip(RoundedCornerShape(percent = 16))
+                        .shimmerEffect()
+                )
+            }
+        }
+    }
 }

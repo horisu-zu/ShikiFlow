@@ -339,9 +339,7 @@ query UserFollowRequests(
 ) {
     Page(page: $page, perPage: $limit) {
         followRequests {
-            id
             ...ALUserShort
-            createdAt
         }
     }
 }

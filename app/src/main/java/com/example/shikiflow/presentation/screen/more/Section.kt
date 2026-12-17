@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.sp
 import com.example.shikiflow.domain.model.common.SectionItem
 import com.example.shikiflow.presentation.common.image.BaseImage
 import com.example.shikiflow.presentation.common.image.ImageType
-import com.example.shikiflow.utils.IconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.IconResource
+import com.example.shikiflow.presentation.common.toIcon
 
 @Composable
 fun Section(

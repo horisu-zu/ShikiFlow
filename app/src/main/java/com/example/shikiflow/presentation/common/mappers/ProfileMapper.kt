@@ -14,7 +14,7 @@ import com.example.shikiflow.domain.model.user.stats.OverviewStatType
 import com.example.shikiflow.presentation.common.TabRowItem
 import com.example.shikiflow.presentation.screen.more.profile.stats.StatsBarType
 import com.example.shikiflow.presentation.screen.more.profile.stats.UserStatsSectionType
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object ProfileMapper {
     fun FavoriteCategory.displayValue(): Int {

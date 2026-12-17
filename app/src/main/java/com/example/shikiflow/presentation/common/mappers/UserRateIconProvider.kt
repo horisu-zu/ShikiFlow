@@ -8,7 +8,7 @@ import androidx.compose.material.icons.outlined.Refresh
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.track.UserRateStatus
 import com.example.shikiflow.domain.model.tracks.MediaType
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object UserRateIconProvider {
     fun UserRateStatus?.icon(mediaType: MediaType): IconResource {

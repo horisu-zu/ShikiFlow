@@ -2,7 +2,7 @@ package com.example.shikiflow.presentation.screen.main
 
 import com.example.shikiflow.R
 import com.example.shikiflow.presentation.common.TabRowItem
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 enum class TracksFilterType {
     SORT,

@@ -53,7 +53,7 @@ import com.example.shikiflow.presentation.common.image.BaseImage
 import com.example.shikiflow.presentation.common.image.ImageType
 import com.example.shikiflow.presentation.common.shimmerEffect
 import com.example.shikiflow.utils.Converter.formatInstant
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import kotlin.time.Instant
 
 @Composable

@@ -62,7 +62,7 @@ import com.example.shikiflow.presentation.common.shimmerEffect
 import com.example.shikiflow.presentation.screen.main.details.MediaNavOptions
 import com.example.shikiflow.presentation.viewmodel.comment.threads.ThreadsViewModel
 import com.example.shikiflow.utils.Converter.convertInstantToString
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import kotlin.time.Instant
 
 @Composable

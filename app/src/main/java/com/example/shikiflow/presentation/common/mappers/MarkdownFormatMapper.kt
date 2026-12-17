@@ -5,7 +5,7 @@ import com.example.shikiflow.domain.model.auth.AuthType
 import com.example.shikiflow.domain.model.comment.AniListFormat
 import com.example.shikiflow.domain.model.comment.MarkdownFormat
 import com.example.shikiflow.domain.model.comment.ShikimoriFormat
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object MarkdownFormatMapper {
     fun MarkdownFormat.iconResource(): IconResource {

@@ -3,7 +3,7 @@ package com.example.shikiflow.presentation.common.mappers
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.common.FloatRange
 import com.example.shikiflow.domain.model.common.ScoreFormat
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import kotlin.math.roundToInt
 
 object ScoreFormatMapper {

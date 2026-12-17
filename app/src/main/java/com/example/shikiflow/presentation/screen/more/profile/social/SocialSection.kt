@@ -176,7 +176,8 @@ fun SocialSection(
                             state = lazyGridState,
                             columns = when (category) {
                                 SocialCategory.FOLLOWINGS,
-                                SocialCategory.FOLLOWERS -> GridCells.Adaptive(180.dp)
+                                SocialCategory.FOLLOWERS,
+                                SocialCategory.MUTUAL_FOLLOWERS -> GridCells.Adaptive(180.dp)
                                 SocialCategory.FOLLOW_REQUESTS -> GridCells.Adaptive(320.dp)
                                 else -> GridCells.Fixed(1)
                             },

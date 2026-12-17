@@ -18,7 +18,7 @@ import com.example.shikiflow.domain.model.tracks.MediaType
 import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.formatValue
 import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.smileyIcon
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 
 object UserRateStatusMapper {
     fun UserRateStatus.mapStatus(mediaType: MediaType = MediaType.ANIME): Int {

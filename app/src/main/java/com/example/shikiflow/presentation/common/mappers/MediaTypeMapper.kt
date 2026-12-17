@@ -3,7 +3,7 @@ package com.example.shikiflow.presentation.common.mappers
 import com.example.shikiflow.R
 import com.example.shikiflow.domain.model.tracks.MediaType
 import com.example.shikiflow.presentation.common.TabRowItem
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object MediaTypeMapper {
     fun MediaType.displayValue(): Int {

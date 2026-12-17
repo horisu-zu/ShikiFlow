@@ -60,7 +60,7 @@ import com.example.shikiflow.presentation.common.image.ImageType
 import com.example.shikiflow.presentation.common.foregroundGradient
 import com.example.shikiflow.presentation.common.mappers.UserMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.UserMapper.iconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 
 @Composable
 fun ProfileAppBar(

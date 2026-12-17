@@ -46,8 +46,8 @@ import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.displ
 import com.example.shikiflow.presentation.common.mappers.ScoreFormatMapper.maxValue
 import com.example.shikiflow.presentation.common.mappers.UserRateIconProvider.icon
 import com.example.shikiflow.presentation.common.shimmerEffect
-import com.example.shikiflow.utils.IconResource
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.IconResource
+import com.example.shikiflow.presentation.common.toIcon
 
 @Composable
 fun MediaFollowingsSection(

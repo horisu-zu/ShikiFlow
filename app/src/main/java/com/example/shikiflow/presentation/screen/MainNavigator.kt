@@ -52,7 +52,7 @@ import com.example.shikiflow.presentation.screen.main.MainScreenNavigator
 import com.example.shikiflow.presentation.screen.more.profile.ProfileNavRoute
 import com.example.shikiflow.presentation.screen.more.profile.ProfileNavigator
 import com.example.shikiflow.presentation.viewmodel.MainNavViewModel
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

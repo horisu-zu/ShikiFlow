@@ -58,9 +58,9 @@ import com.example.shikiflow.presentation.common.image.ImageType
 import com.example.shikiflow.presentation.common.mappers.AuthTypeMapper.colors
 import com.example.shikiflow.presentation.common.mappers.AuthTypeMapper.displayValue
 import com.example.shikiflow.presentation.common.mappers.AuthTypeMapper.iconResource
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import com.example.shikiflow.presentation.common.ignoreHorizontalParentPadding
-import com.example.shikiflow.utils.toIcon
+import com.example.shikiflow.presentation.common.toIcon
 import com.materialkolor.ktx.harmonize
 import kotlin.math.roundToInt
 

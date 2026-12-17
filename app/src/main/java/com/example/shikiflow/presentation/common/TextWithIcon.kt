@@ -12,8 +12,6 @@ import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
-import com.example.shikiflow.utils.IconResource
-import com.example.shikiflow.utils.toIcon
 
 @Composable
 fun TextWithIcon(

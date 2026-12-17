@@ -51,7 +51,7 @@ import com.example.shikiflow.presentation.common.ConnectedButtonGroup
 import com.example.shikiflow.presentation.common.CustomTextField
 import com.example.shikiflow.presentation.common.TextWithIcon
 import com.example.shikiflow.presentation.common.mappers.MediaTypeMapper.toTabRowItem
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 import java.util.UUID
 
 data class CustomList(

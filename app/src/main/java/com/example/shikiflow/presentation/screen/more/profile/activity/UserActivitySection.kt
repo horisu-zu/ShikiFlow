@@ -78,12 +78,12 @@ fun UserActivitySection(
         )
     }
 
-    if (deleteActivityId.value != null) {
+    deleteActivityId.value?.let { activityId ->
         CustomDialog(
             onDismissRequest = { deleteActivityId.value = null },
             text = stringResource(R.string.user_activity_delete_label),
             confirmButtonText = stringResource(R.string.common_confirm),
-            onConfirm = { userActivityViewModel.deleteActivity(deleteActivityId.value!!) }
+            onConfirm = { userActivityViewModel.deleteActivity(activityId) }
         )
     }
 
@@ -130,7 +130,7 @@ fun UserActivitySection(
                         items = uiState.items,
                         span = { item ->
                             GridItemSpan(
-                                currentLineSpan = when(item) {
+                                currentLineSpan = when (item) {
                                     is ListActivity -> 1
                                     else -> maxLineSpan
                                 }

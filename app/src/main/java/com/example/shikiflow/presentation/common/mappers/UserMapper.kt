@@ -8,7 +8,7 @@ import com.example.shikiflow.domain.model.user.CurrentUser
 import com.example.shikiflow.domain.model.user.UserFollow
 import com.example.shikiflow.domain.model.user.UserPrivacy
 import com.example.shikiflow.domain.model.user.UserShort
-import com.example.shikiflow.utils.IconResource
+import com.example.shikiflow.presentation.common.IconResource
 
 object UserMapper {
     fun BaseUser.toUserShort(): UserShort {
