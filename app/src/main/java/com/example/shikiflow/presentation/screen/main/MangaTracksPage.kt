@@ -246,7 +246,7 @@ fun MangaTrackItem(
         ) {
             val textStyle = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 10.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
             )
 
             trackItem.shortData.format?.let { mediaFormat ->

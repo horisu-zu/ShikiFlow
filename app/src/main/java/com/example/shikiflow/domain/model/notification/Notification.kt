@@ -11,6 +11,17 @@ sealed interface Notification {
     val type: NotificationType
 }
 
+sealed interface MediaNotification : Notification {
+    override val id: Int
+    override val createdAt: Instant
+    override val type: NotificationType
+    val mediaId: Int
+    val mediaTitle: String
+    val coverImageUrl: String?
+    val mediaType: MediaType
+    val reason: String?
+}
+
 data class FollowingNotification(
     override val id: Int,
     override val createdAt: Instant,
@@ -18,28 +29,28 @@ data class FollowingNotification(
     val user: UserShort
 ): Notification
 
-data class MediaNotification(
+data class BaseMediaNotification(
     override val id: Int,
     override val createdAt: Instant,
     override val type: NotificationType,
-    val mediaTitle: String,
-    val mediaId: Int,
-    val coverImageUrl: String?,
-    val mediaType: MediaType,
-    val reason: String?
-): Notification
+    override val mediaTitle: String,
+    override val mediaId: Int,
+    override val coverImageUrl: String?,
+    override val mediaType: MediaType,
+    override val reason: String?
+): MediaNotification
 
 data class MediaMergeNotification(
     override val id: Int,
     override val createdAt: Instant,
     override val type: NotificationType = NotificationType.MEDIA_MERGE,
-    val mediaTitle: String,
-    val mediaId: Int,
-    val coverImageUrl: String?,
-    val mediaType: MediaType,
+    override val mediaTitle: String,
+    override val mediaId: Int,
+    override val coverImageUrl: String?,
+    override val mediaType: MediaType,
     val mergedMediaTitles: List<String>,
-    val reason: String?
-): Notification
+    override val reason: String?
+): MediaNotification
 
 data class MediaDeletionNotification(
     override val id: Int,

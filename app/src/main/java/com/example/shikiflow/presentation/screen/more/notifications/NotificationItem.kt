@@ -37,8 +37,6 @@ import com.example.shikiflow.domain.model.comment.EntityType
 import com.example.shikiflow.domain.model.notification.ActivityNotification
 import com.example.shikiflow.domain.model.notification.FollowingNotification
 import com.example.shikiflow.domain.model.notification.FollowingRequestNotification
-import com.example.shikiflow.domain.model.notification.MediaDeletionNotification
-import com.example.shikiflow.domain.model.notification.MediaMergeNotification
 import com.example.shikiflow.domain.model.notification.MediaNotification
 import com.example.shikiflow.domain.model.notification.Notification
 import com.example.shikiflow.domain.model.notification.NotificationType
@@ -113,69 +111,33 @@ fun NotificationItem(
                 modifier = modifier
             )
         }
+        is MediaNotification -> {
+            MediaNotificationItem(
+                mediaNotification = notification,
+                onEntityClick = onEntityClick,
+                modifier = modifier
+            )
+        }
         else -> {
             Row(
                 modifier = modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .padding(all = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start)
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
             ) {
-                val imageUrl = when (notification) {
-                    is MediaNotification -> notification.coverImageUrl
-                    is MediaMergeNotification -> notification.coverImageUrl
-                    is MediaDeletionNotification -> null
-                }
+                Text(
+                    text = notification.annotatedText(onEntityClick = onEntityClick),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f)
+                )
 
-                imageUrl?.let {
-                    BaseImage(
-                        model = imageUrl,
-                        imageType = ImageType.Poster(
-                            width = 48.dp,
-                            shape = RoundedCornerShape(percent = 16)
-                        )
+                Text(
+                    text = Converter.formatInstant(instant = notification.createdAt),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
                     )
-                }
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
-                    ) {
-                        Text(
-                            text = notification.annotatedText(onEntityClick = onEntityClick),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f)
-                        )
-
-                        Text(
-                            text = Converter.formatInstant(instant = notification.createdAt),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
-                            )
-                        )
-                    }
-
-                    val reason = when (notification) {
-                        is MediaNotification -> notification.reason
-                        is MediaMergeNotification -> notification.reason
-                        is MediaDeletionNotification -> null
-                    }
-
-                    reason?.let {
-                        Text(
-                            text = reason,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(MaterialTheme.colorScheme.background)
-                                .padding(all = 6.dp)
-                        )
-                    }
-                }
+                )
             }
         }
     }
@@ -200,7 +162,7 @@ fun NotificationItemPlaceholder(
     ) {
         Box(
             modifier = Modifier
-                .width(48.dp)
+                .width(36.dp)
                 .aspectRatio(2f / 2.85f)
                 .background(
                     color = MaterialTheme.colorScheme.onSurface,
@@ -277,6 +239,74 @@ private fun FollowingNotificationItem(
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
             )
         )
+    }
+}
+
+@Composable
+private fun MediaNotificationItem(
+    mediaNotification: MediaNotification,
+    onEntityClick: (EntityType, Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(all = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.Start)
+    ) {
+        mediaNotification.coverImageUrl?.let { imageUrl ->
+            BaseImage(
+                model = imageUrl,
+                imageType = ImageType.Poster(
+                    width = 36.dp,
+                    shape = RoundedCornerShape(percent = 16)
+                ),
+                onClick = {
+                    onEntityClick(
+                        when (mediaNotification.mediaType) {
+                            MediaType.ANIME -> EntityType.Anime
+                            MediaType.MANGA -> EntityType.Manga
+                        },
+                        mediaNotification.mediaId
+                    )
+                }
+            )
+        }
+
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
+            ) {
+                Text(
+                    text = mediaNotification.annotatedText(onEntityClick = onEntityClick),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f)
+                )
+
+                Text(
+                    text = Converter.formatInstant(instant = mediaNotification.createdAt),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
+                    )
+                )
+            }
+
+            mediaNotification.reason?.let { reason ->
+                Text(
+                    text = reason,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(all = 6.dp)
+                )
+            }
+        }
     }
 }
 

@@ -286,7 +286,7 @@ fun BrowseMangaListItem(
                     }
                 ).joinToString(" • "),
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f)
                 )
             )
 

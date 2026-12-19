@@ -16,7 +16,7 @@ import com.example.shikiflow.domain.model.notification.FollowingNotification
 import com.example.shikiflow.domain.model.notification.FollowingRequestNotification
 import com.example.shikiflow.domain.model.notification.MediaDeletionNotification
 import com.example.shikiflow.domain.model.notification.MediaMergeNotification
-import com.example.shikiflow.domain.model.notification.MediaNotification
+import com.example.shikiflow.domain.model.notification.BaseMediaNotification
 import com.example.shikiflow.domain.model.notification.Notification
 import com.example.shikiflow.domain.model.notification.NotificationType
 import com.example.shikiflow.domain.model.notification.SubmissionNotification
@@ -248,7 +248,7 @@ object NotificationMapper {
                         else -> append(resources.getString(R.string.common_ok))
                     }
                 }
-                is MediaNotification -> {
+                is BaseMediaNotification -> {
                     when (type) {
                         NotificationType.RELATED_MEDIA_ADDITION -> {
                             appendTemplate(
