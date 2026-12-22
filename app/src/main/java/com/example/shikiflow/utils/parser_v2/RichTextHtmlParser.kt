@@ -1,6 +1,7 @@
 package com.example.shikiflow.utils.parser_v2
 
 import com.example.shikiflow.BuildConfig
+import com.example.shikiflow.utils.parser_v2.RichTextParser.parseRichTextBody
 import com.fleeksoft.ksoup.Ksoup
 import com.fleeksoft.ksoup.nodes.Element
 import com.fleeksoft.ksoup.nodes.Node
@@ -20,7 +21,7 @@ private val NESTED_LIST_TAGS: Set<String> = setOf("ul", "ol")
 private val BLOCK_TAGS: Set<String> = setOf(
     "p", "div", "ul", "ol", "li", "table", "blockquote",
     "h1", "h2", "h3", "h4", "h5", "hr", "pre", "center",
-    "youtube", "video", "iframe"
+    "youtube", "video", "iframe", RichTextSpoilers.BLOCK_TAG
 )
 
 internal class RichTextHtmlParser(
@@ -173,7 +174,7 @@ internal class RichTextHtmlParser(
             tag == "h1" || tag == "h2" || tag == "h3" || tag == "h4" || tag == "h5" -> {
                 handleHeading(element, workingCtx, tag[1].digitToInt())
             }
-            tag == "spoiler" || element.hasClass("b-spoiler")
+            (tag == RichTextSpoilers.BLOCK_TAG || tag == RichTextSpoilers.INLINE_TAG) || element.hasClass("b-spoiler")
                 || element.hasClass("b-spoiler_block")
                     -> handleSpoilerBlock(element, workingCtx)
             tag == "blockquote" || element.hasClass("b-quote")
@@ -341,13 +342,15 @@ internal class RichTextHtmlParser(
 
         val label = element.selectFirst("label")?.text()
             ?: element.selectFirst("span")?.text()
+            ?: element.attr("data-label").takeIf { it.isNotEmpty() }
+
         val spoilerCtx = ctx.detached(
             align = ctx.align,
             currentLinkUrl = ctx.currentLinkUrl,
             listDepth = ctx.listDepth
         )
 
-        walkChildren(element, spoilerCtx)
+        walkChildren(spoilerContent(element), spoilerCtx)
         spoilerCtx.flushText()
 
         if (spoilerCtx.blocks.isNotEmpty()) {
@@ -363,6 +366,17 @@ internal class RichTextHtmlParser(
                 )
             )
         }
+    }
+
+    private fun spoilerContent(element: Element): Element {
+        if (!element.hasClass("markdown-spoiler")) return element
+
+        element.children().firstOrNull { it.hasAttr("data-content") }?.let {
+            return parseRichTextBody(it.attr("data-content"))
+        }
+        element.children().filter { it.hasClass("hide-spoiler") }.forEach { it.remove() }
+
+        return element
     }
 
     private fun handleBlockquote(element: Element, ctx: ParseContext) {
@@ -513,16 +527,12 @@ internal class RichTextHtmlParser(
         val widthAttr = element.attr("width")
         val hashWidth = widthAttr.startsWith("#")
 
-        val url = if(src.contains("/images/smileys/")) {
-            BuildConfig.SHIKI_BASE_URL + src
-        } else src
-
         ctx.emitBlock(
             RichTextBlock.Image(
-                url = url,
+                url = src,
                 width = if (hashWidth) null else width,
                 height = height,
-                isPercent = if (hashWidth) false else widthAttr.contains("%"),
+                isPercent = !hashWidth && widthAttr.contains("%"),
                 linkUrl = linkUrl,
                 align = ctx.align
             )
@@ -580,11 +590,21 @@ internal class RichTextHtmlParser(
             return
         }
 
+        if (element.hasClass("markdown-spoiler")) {
+            handleSpoilerBlock(element, ctx)
+            return
+        }
+
         walkChildren(element, ctx)
     }
 
     private fun handleSpan(element: Element, ctx: ParseContext) {
         if (element.hasClass("markdown_spoiler")) {
+            handleSpoilerBlock(element, ctx)
+            return
+        }
+
+        if (element.hasClass("markdown-spoiler")) {
             handleSpoilerBlock(element, ctx)
             return
         }

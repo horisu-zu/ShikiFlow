@@ -2,6 +2,7 @@ package com.example.shikiflow.utils.parser_v2
 
 import com.example.shikiflow.domain.model.comment.CommentType
 import com.fleeksoft.ksoup.Ksoup
+import com.fleeksoft.ksoup.nodes.Element
 
 data class ParserConfig(
     val enableAniListLinkBlocks: Boolean = false
@@ -16,13 +17,10 @@ object RichTextParser {
         if (html.isBlank()) return ParsedRichText(emptyList(), emptyList())
 
         return try {
-            val normalized = RichTextNormalizer.normalize(html)
-            val document = Ksoup.parseBodyFragment(normalized)
-            document.outputSettings().prettyPrint(false)
 
             val inlineParser = RichTextInlineParser(config)
             val htmlParser = RichTextHtmlParser(inlineParser)
-            val rawResult = htmlParser.parse(document.body())
+            val rawResult = htmlParser.parse(parseRichTextBody(html))
 
             val groupedBlocks = RichTextPostProcessor.groupInlineBlocks(rawResult.blocks)
             val imageUrls = RichTextPostProcessor.extractImageUrls(groupedBlocks)
@@ -56,6 +54,17 @@ object RichTextParser {
             CommentType.REPLIED_TO to headBlocks.flatMap { extractCommentIds(it) },
             CommentType.REPLIES to tailBlocks.flatMap { extractCommentIds(it) }
         )
+    }
+
+
+    internal fun parseRichTextBody(html: String): Element {
+        val document = Ksoup.parseBodyFragment(RichTextNormalizer.normalize(html))
+        document.outputSettings().prettyPrint(false)
+
+        val body = document.body()
+        RichTextSpoilers.wrap(body)
+
+        return body
     }
 
     private fun isLinksBlock(block: RichTextBlock): Boolean {

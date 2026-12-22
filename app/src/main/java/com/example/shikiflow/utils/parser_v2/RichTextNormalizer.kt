@@ -3,8 +3,6 @@ package com.example.shikiflow.utils.parser_v2
 internal object RichTextNormalizer {
     private val CENTER_MARKDOWN_REGEX =
         Regex("""~~~(?:center)?(.*?)~~~""", RegexOption.DOT_MATCHES_ALL)
-    private val SPOILER_MARKDOWN_REGEX =
-        Regex("""~!(.*?)!~""", RegexOption.DOT_MATCHES_ALL)
     private val YOUTUBE_DIV_REGEX = Regex(
         """<div([^>]*)class=['\"]youtube['\"]([^>]*)>(.*?)</div>""",
         RegexOption.DOT_MATCHES_ALL
@@ -19,10 +17,9 @@ internal object RichTextNormalizer {
         processed = fixMangledMarkdownLinks(processed)
         processed = decodeAniListEscapedParenthesis(processed)
         processed = convertLinkedImages(processed)
-        processed = convertMarkdownSpoilerSpans(processed)
         processed = replaceCenterTags(processed)
         processed = replaceCenterMarkdownBlocks(processed)
-        processed = replaceMarkdownSpoilers(processed)
+        processed = RichTextSpoilers.markers(processed)
         processed = preserveYoutubeDivs(processed)
         processed = normalizeMarkdownBlockquotes(processed)
         return processed
@@ -220,48 +217,11 @@ internal object RichTextNormalizer {
         }
     }
 
-    private fun replaceMarkdownSpoilers(text: String): String {
-        if (text.indexOf("~!") < 0) return text
-        return text.replace(SPOILER_MARKDOWN_REGEX) { match ->
-            "<spoiler>${match.groupValues[1]}</spoiler>"
-        }
-    }
-
     private fun preserveYoutubeDivs(text: String): String {
         if (!text.contains("youtube")) return text
         return text.replace(YOUTUBE_DIV_REGEX) { match ->
             "<youtube${match.groupValues[1]}class=\"youtube\"${match.groupValues[2]}>${match.groupValues[3]}</youtube>"
         }
-    }
-
-    private val markdownSpoilerOpenRegex = Regex(
-        """<span\s+class=['"]markdown_spoiler['"]\s*>\s*<span\s*>"""
-    )
-
-    private fun convertMarkdownSpoilerSpans(html: String): String {
-        val openMatches = markdownSpoilerOpenRegex.findAll(html).toList()
-        if (openMatches.isEmpty()) return html
-
-        val sb = StringBuilder()
-        var lastEnd = 0
-        for (match in openMatches) {
-            sb.append(html, lastEnd, match.range.first)
-            sb.append("<div rel=\"spoiler\">")
-            lastEnd = match.range.last + 1
-        }
-        sb.append(html, lastEnd, html.length)
-
-        var result = sb.toString()
-        val closeTag = "</span></span>"
-        var remaining = openMatches.size
-        while (remaining > 0) {
-            val idx = result.indexOf(closeTag)
-            if (idx == -1) break
-            result = result.substring(0, idx) + "</div>" + result.substring(idx + closeTag.length)
-            remaining--
-        }
-
-        return result
     }
 
     private fun normalizeMarkdownBlockquotes(text: String): String {

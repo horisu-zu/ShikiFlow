@@ -21,7 +21,11 @@ val versionProps = Properties().also {
 
 android {
     namespace = "com.example.shikiflow"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     androidResources {
         localeFilters += listOf(
@@ -105,8 +109,8 @@ kotlin {
 }
 
 apollo {
-    val appPackageName: String by rootProject.extra
-    val graphQLPackageName: String by rootProject.extra
+    val appPackageName = rootProject.extra["app_package_name"]
+    val graphQLPackageName = rootProject.extra["graphql_package_name"]
 
     service("shikimori-api") {
         packageName.set("$graphQLPackageName.shikimori")

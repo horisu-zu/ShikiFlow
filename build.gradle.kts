@@ -1,6 +1,6 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
-val appPackageName by extra { "com.example.shikiflow" }
-val graphQLPackageName by extra { "com.example.graphql" }
+val appPackageName = extra.set("app_package_name", "com.example.shikiflow")
+val graphQLPackageName = extra.set("graphql_package_name", "com.example.graphql")
 
 plugins {
     alias(libs.plugins.android.application) apply false
