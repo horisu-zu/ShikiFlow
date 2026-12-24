@@ -30,7 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import com.example.shikiflow.R
-import com.example.shikiflow.domain.model.user.UserShort
+import com.example.shikiflow.domain.model.user.UserRequest
 import com.example.shikiflow.presentation.common.TextWithIcon
 import com.example.shikiflow.presentation.common.image.BaseImage
 import com.example.shikiflow.presentation.common.image.ImageType
@@ -41,7 +41,7 @@ import com.example.shikiflow.utils.StringUtils.link
 
 @Composable
 fun FollowRequestItem(
-    user: UserShort,
+    user: UserRequest,
     onUserClick: () -> Unit,
     onRequestActionClick: (Int, Boolean) -> Unit,
     modifier: Modifier = Modifier
@@ -81,6 +81,18 @@ fun FollowRequestItem(
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f)
+            )
+        }
+
+        user.requestNote?.let { note ->
+            Text(
+                text = note,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(all = 6.dp)
             )
         }
 

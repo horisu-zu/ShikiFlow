@@ -55,6 +55,7 @@ import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toStaffStats
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toStudiosStats
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toTagsStats
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toUserFavorite
+import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toUserRequest
 import com.example.shikiflow.data.mapper.anilist.AnilistUserMapper.toUserSettings
 import com.example.shikiflow.data.mapper.common.MediaTypeMapper.toAnilistType
 import com.example.shikiflow.data.mapper.common.ScoreFormatMapper.toAnilistFormat
@@ -513,9 +514,9 @@ class AnilistUserDataSource @Inject constructor(
                 ?.followRequests
                 ?.let { list ->
                     list.mapNotNull { user ->
-                        user?.aLUserShort?.let { alUser ->
+                        user?.aLUserRequest?.let { alUser ->
                             FollowRequest(
-                                user = alUser.toDomainUser()
+                                userRequest = alUser.toUserRequest()
                             )
                         }
                     }

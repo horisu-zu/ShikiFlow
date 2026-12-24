@@ -49,6 +49,7 @@ import com.example.shikiflow.presentation.common.ErrorItem
 import com.example.shikiflow.presentation.common.PullToRefreshCustomBox
 import com.example.shikiflow.presentation.common.SnapFlingLazyRow
 import com.example.shikiflow.presentation.common.mappers.ProfileMapper.displayValue
+import com.example.shikiflow.presentation.common.mappers.UserMapper.toUserShort
 import com.example.shikiflow.presentation.common.player.LocalExoPlayerCache
 import com.example.shikiflow.presentation.common.player.rememberExoPlayerCache
 import com.example.shikiflow.presentation.screen.main.LocalTitleTypeController
@@ -207,8 +208,8 @@ fun SocialSection(
                                     }
                                     is FollowRequest -> {
                                         FollowRequestItem(
-                                            user = item.user,
-                                            onUserClick = { navOptions.navigateToProfile(item.user) },
+                                            user = item.userRequest,
+                                            onUserClick = { navOptions.navigateToProfile(item.userRequest.toUserShort()) },
                                             onRequestActionClick = { userId, action ->
                                                 userSocialViewModel.replyToFollowRequest(userId, action)
                                             },

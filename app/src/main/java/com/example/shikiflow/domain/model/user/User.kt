@@ -20,6 +20,14 @@ data class UserShort(
     override val profileBannerUrl: String? = null
 ): BaseUser
 
+data class UserRequest(
+    override val id: Int,
+    override val nickname: String,
+    override val avatarUrl: String,
+    override val profileBannerUrl: String?,
+    val requestNote: String?
+): BaseUser
+
 data class CurrentUser(
     override val id: Int,
     override val nickname: String,

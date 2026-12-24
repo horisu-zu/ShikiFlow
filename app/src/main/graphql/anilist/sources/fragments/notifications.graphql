@@ -254,6 +254,7 @@ fragment ALCharacterSubmissionUpdateNotification on CharacterSubmissionUpdateNot
 fragment ALFollowRequestNotification on FollowRequestNotification {
     id
     pending
+    note
     user {
         ...ALUserShort
     }

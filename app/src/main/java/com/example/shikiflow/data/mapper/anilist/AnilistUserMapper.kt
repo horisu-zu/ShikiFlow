@@ -18,6 +18,7 @@ import com.example.graphql.anilist.fragment.ALTextActivity
 import com.example.graphql.anilist.fragment.ALUserActivity
 import com.example.graphql.anilist.fragment.ALUserGenres
 import com.example.graphql.anilist.fragment.ALUserListStats
+import com.example.graphql.anilist.fragment.ALUserRequest
 import com.example.graphql.anilist.fragment.ALUserSettings
 import com.example.graphql.anilist.fragment.ALUserShort
 import com.example.graphql.anilist.fragment.ALUserStaff
@@ -63,6 +64,7 @@ import com.example.shikiflow.domain.model.user.activity.MessageActivity
 import com.example.shikiflow.domain.model.user.activity.TextActivity
 import com.example.shikiflow.domain.model.user.UserFavorite
 import com.example.shikiflow.domain.model.user.UserPrivacy
+import com.example.shikiflow.domain.model.user.UserRequest
 import com.example.shikiflow.domain.model.user.UserSettings
 import com.example.shikiflow.domain.model.user.UserShort
 import com.example.shikiflow.domain.model.user.UserStatsCategories
@@ -105,6 +107,16 @@ object AnilistUserMapper {
             nickname = name,
             avatarUrl = avatar?.large ?: "",
             profileBannerUrl = bannerImage
+        )
+    }
+
+    fun ALUserRequest.toUserRequest(): UserRequest {
+        return UserRequest(
+            id = id,
+            nickname = name,
+            avatarUrl = avatar?.large ?: "",
+            profileBannerUrl = bannerImage,
+            requestNote = followRequestNote
         )
     }
 

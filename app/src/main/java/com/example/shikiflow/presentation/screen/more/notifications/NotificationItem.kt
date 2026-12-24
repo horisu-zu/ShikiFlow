@@ -690,47 +690,65 @@ private fun FollowRequestNotificationItem(
         AnimatedVisibility(
             visible = followRequestNotification.isPending
         ) {
-            Row(
+            Column(
                 modifier = Modifier
                     .padding(top = 4.dp)
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(all = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
+                    .fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                repeat(2) { index ->
-                    val action = when (index) {
-                        0 -> true
-                        else -> false
-                    }
-
-                    Box(
+                followRequestNotification.note?.let { note ->
+                    Text(
+                        text = note,
+                        style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier
-                            .weight(1f)
-                            .height(32.dp)
-                            .clip(RoundedCornerShape(percent = 16))
-                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                            .clickable {
-                                onRequestActionClick(followRequestNotification.id, followRequestNotification.user.id, action)
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        TextWithIcon(
-                            text = when (action) {
-                                true -> stringResource(R.string.common_accept)
-                                false -> stringResource(R.string.common_decline)
-                            },
-                            iconResources = listOf(
-                                when (action) {
-                                    true -> IconResource.Vector(Icons.Default.Check)
-                                    false -> IconResource.Vector(Icons.Default.Clear)
-                                }
-                            ),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                textAlign = TextAlign.Center
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(MaterialTheme.colorScheme.background)
+                            .padding(all = 6.dp)
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(all = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
+                ) {
+                    repeat(2) { index ->
+                        val action = when (index) {
+                            0 -> true
+                            else -> false
+                        }
+
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(32.dp)
+                                .clip(RoundedCornerShape(percent = 16))
+                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                .clickable {
+                                    onRequestActionClick(followRequestNotification.id, followRequestNotification.user.id, action)
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            TextWithIcon(
+                                text = when (action) {
+                                    true -> stringResource(R.string.common_accept)
+                                    false -> stringResource(R.string.common_decline)
+                                },
+                                iconResources = listOf(
+                                    when (action) {
+                                        true -> IconResource.Vector(Icons.Default.Check)
+                                        false -> IconResource.Vector(Icons.Default.Clear)
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    textAlign = TextAlign.Center
+                                )
                             )
-                        )
+                        }
                     }
                 }
             }

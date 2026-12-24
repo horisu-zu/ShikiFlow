@@ -104,5 +104,6 @@ data class FollowingRequestNotification(
     override val createdAt: Instant,
     override val type: NotificationType,
     val isPending: Boolean,
+    val note: String?,
     val user: UserShort
 ): Notification

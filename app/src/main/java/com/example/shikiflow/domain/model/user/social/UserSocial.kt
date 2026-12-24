@@ -2,6 +2,7 @@ package com.example.shikiflow.domain.model.user.social
 
 import com.example.shikiflow.domain.model.comment.Comment
 import com.example.shikiflow.domain.model.thread.ThreadShort
+import com.example.shikiflow.domain.model.user.UserRequest
 import com.example.shikiflow.domain.model.user.UserShort
 import com.example.shikiflow.domain.model.user.activity.MessageActivity
 
@@ -11,9 +12,8 @@ data class Follower(
     val data: UserShort
 ): UserSocial
 
-//Waiting till devs add id and createdAt timestamp
 data class FollowRequest(
-    val user: UserShort
+    val userRequest: UserRequest
 ): UserSocial
 
 data class Thread(

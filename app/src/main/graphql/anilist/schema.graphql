@@ -1656,6 +1656,16 @@ type User {
     """If the authenticated user has a pending request to follow this user"""
     isFollowRequested: Boolean
 
+    """
+    The note sent with a pending follow request. Only set when the user comes from the authenticated user's own requests (FollowRequest, SentFollowRequest, or Page's followRequests and sentFollowRequests).
+    """
+    followRequestNote: String
+
+    """
+    If the user's privacy setting hides their profile from the authenticated user
+    """
+    isLocked: Boolean
+
     """If this user if following the authenticated user"""
     isFollower: Boolean
 
@@ -4858,6 +4868,9 @@ type FollowRequestNotification {
 
     """If the request is still waiting for an answer"""
     pending: Boolean
+
+    """The note sent with the request, while it is waiting for an answer"""
+    note: String
 
     """The time the notification was created at"""
     createdAt: Int

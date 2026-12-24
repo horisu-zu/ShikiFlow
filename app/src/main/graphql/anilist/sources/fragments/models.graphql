@@ -193,6 +193,16 @@ fragment ALUserShort on User {
     bannerImage
 }
 
+fragment ALUserRequest on User {
+    id
+    name
+    avatar {
+        large
+    }
+    bannerImage
+    followRequestNote
+}
+
 fragment ALUserSettings on User {
     options {
         displayAdultContent

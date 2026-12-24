@@ -339,7 +339,7 @@ query UserFollowRequests(
 ) {
     Page(page: $page, perPage: $limit) {
         followRequests {
-            ...ALUserShort
+            ...ALUserRequest
         }
     }
 }

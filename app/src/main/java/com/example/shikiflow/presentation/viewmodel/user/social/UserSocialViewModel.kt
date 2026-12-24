@@ -193,7 +193,7 @@ class UserSocialViewModel @Inject constructor(
                     _uiState.update { state ->
                         state.updateCategory(SocialCategory.FOLLOW_REQUESTS) { category ->
                             val index = category.items.indexOfFirst { item ->
-                                item is FollowRequest && item.user.id == userId
+                                item is FollowRequest && item.userRequest.id == userId
                             }
 
                             if (index != -1) {

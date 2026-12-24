@@ -336,6 +336,7 @@ object AnilistNotificationsMapper {
                     createdAt = notification.createdAt.toInstant(),
                     type = NotificationType.FOLLOW_REQUEST,
                     isPending = notification.pending ?: false,
+                    note = notification.note,
                     user = notification.user.aLUserShort.toDomainUser()
                 )
             }
