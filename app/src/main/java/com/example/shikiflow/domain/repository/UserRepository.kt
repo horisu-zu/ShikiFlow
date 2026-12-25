@@ -100,6 +100,7 @@ interface UserRepository {
 
     suspend fun toggleFollow(
         userId: Int,
+        note: String?,
         isFollowing: Boolean,
         isFollowRequested: Boolean
     ): DataResult<UserFollow>

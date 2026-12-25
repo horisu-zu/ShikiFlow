@@ -1,7 +1,11 @@
 mutation ToggleFollow(
-    $userId: Int!
+    $userId: Int!,
+    $note: String
 ) {
-    ToggleFollow(userId: $userId) {
+    ToggleFollow(
+        userId: $userId,
+        note: $note
+    ) {
         isFollowing
         isFollowRequested
     }

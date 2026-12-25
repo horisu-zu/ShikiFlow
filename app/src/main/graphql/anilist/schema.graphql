@@ -5364,6 +5364,11 @@ type Mutation {
     ToggleFollow(
         """The id of the user to un/follow"""
         userId: Int
+
+        """
+        Text shown to the user with the follow request. Ignored unless this sends a new follow request. (Max: 400)
+        """
+        note: String
     ): User
 
     """Withdraw the authenticated user's pending request to follow a user"""

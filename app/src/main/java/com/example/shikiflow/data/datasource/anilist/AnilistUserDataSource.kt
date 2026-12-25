@@ -730,6 +730,7 @@ class AnilistUserDataSource @Inject constructor(
 
     override suspend fun toggleFollow(
         userId: Int,
+        note: String?,
         isFollowing: Boolean,
         isFollowRequested: Boolean
     ): DataResult<UserFollow> {
@@ -749,7 +750,10 @@ class AnilistUserDataSource @Inject constructor(
                 return response
             }
             else -> {
-                val toggleFollowMutation = ToggleFollowMutation(userId = userId)
+                val toggleFollowMutation = ToggleFollowMutation(
+                    userId = userId,
+                    note = Optional.presentIfNotNull(note.takeIf { !it.isNullOrBlank() })
+                )
 
                 val response = apolloClient.mutation(toggleFollowMutation)
                     .execute()

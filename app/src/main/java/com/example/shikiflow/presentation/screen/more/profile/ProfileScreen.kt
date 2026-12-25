@@ -18,6 +18,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
 import androidx.compose.ui.Alignment
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shikiflow.R
+import com.example.shikiflow.domain.model.auth.AuthType
 import com.example.shikiflow.domain.model.user.CurrentUser
 import com.example.shikiflow.domain.model.user.FavoriteCategory
 import com.example.shikiflow.domain.model.user.UserPrivacy
@@ -69,8 +71,8 @@ fun ProfileScreen(
             navOptions = navOptions,
             onPageChange = { index -> profileViewModel.setTab(index) },
             onProfileRefresh = { profileViewModel.onRefresh() },
-            onToggleFollow = { isFollowing, isFollowRequested ->
-                profileViewModel.toggleFollow(user.id, isFollowing, isFollowRequested)
+            onToggleFollow = { requestNote, isFollowing, isFollowRequested ->
+                profileViewModel.toggleFollow(user.id, requestNote, isFollowing, isFollowRequested)
             }
         )
     }
@@ -82,13 +84,14 @@ fun ProfileScreenContent(
     navOptions: ProfileNavOptions,
     onPageChange: (Int) -> Unit,
     onProfileRefresh: () -> Unit,
-    onToggleFollow: (Boolean, Boolean) -> Unit,
+    onToggleFollow: (String?, Boolean, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
         snapAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
     )
     val backgroundColor = MaterialTheme.colorScheme.background
+    val showFollowRequestBottomSheet = remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -101,7 +104,16 @@ fun ProfileScreenContent(
                 statusBarsPadding = WindowInsets.statusBars.asPaddingValues(),
                 backgroundColor = backgroundColor,
                 navOptions = navOptions,
-                onToggleFollow = onToggleFollow
+                onToggleFollow = { isFollowing, isFollowRequested ->
+                    if (uiState.authType == AuthType.ANILIST &&
+                        uiState.userFollow?.privacy == UserPrivacy.FOLLOWER_REQUESTS &&
+                        !uiState.userFollow.isFollowRequested!! && !uiState.userFollow.isFollowing
+                    ) {
+                        showFollowRequestBottomSheet.value = true
+                    } else {
+                        onToggleFollow(null, isFollowing, isFollowRequested)
+                    }
+                }
             )
         }
     ) { paddingValues ->
@@ -256,5 +268,20 @@ fun ProfileScreenContent(
                 }
             }
         }
+    }
+
+    if (showFollowRequestBottomSheet.value) {
+        FollowRequestBottomSheet(
+            userNickname = uiState.user?.nickname ?: "",
+            onDismiss = { showFollowRequestBottomSheet.value = false },
+            onSubmit = { requestNote ->
+                val pair = when {
+                    uiState.userFollow?.isFollowRequested == true -> false to true
+                    else -> (uiState.userFollow?.isFollowing == true) to false
+                }
+
+                onToggleFollow(requestNote, pair.first, pair.second)
+            }
+        )
     }
 }

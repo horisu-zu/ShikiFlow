@@ -67,6 +67,7 @@
     <string name="common_confirm">Confirm</string>
     <string name="common_accept">Accept</string>
     <string name="common_decline">Decline</string>
+    <string name="common_send">Send</string>
     <string name="common_add">Add</string>
     <string name="common_all">All</string>
     <string name="common_update">Update</string>
@@ -490,6 +491,7 @@ f
     <string name="profile_follow_requested">Follow Requested</string>
     <string name="profile_request_follow">Request Follow</string>
     <string name="profile_follows_you">Follows You</string>
+    <string name="profile_follow_request_note_placeholder">Add a note for %1$s (optional)</string>
 
     <string name="favorite_staff">Staff</string>
     <string name="favorite_studios">Studios</string>

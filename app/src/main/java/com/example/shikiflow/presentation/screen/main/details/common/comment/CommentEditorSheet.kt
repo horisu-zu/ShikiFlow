@@ -32,7 +32,7 @@ import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.insert
-import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.maxLengthReject
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -315,7 +315,7 @@ private fun CommentInputComponent(
                 minHeightInLines = 6,
                 maxHeightInLines = 12
             ),
-            inputTransformation = InputTransformation.maxLength(
+            inputTransformation = InputTransformation.maxLengthReject(
                 maxLength = when (uiState.authType) {
                     AuthType.SHIKIMORI -> 4096
                     AuthType.ANILIST -> 12000

@@ -67,6 +67,7 @@
     <string name="common_confirm">Підтвердити</string>
     <string name="common_accept">Прийняти</string>
     <string name="common_decline">Відхилити</string>
+    <string name="common_send">Відправити</string>
     <string name="common_add">Додати</string>
     <string name="common_all">Усі</string>
     <string name="common_update">Оновити</string>
@@ -453,6 +454,8 @@
     <string name="profile_follow_requested">Запит надіслано</string>
     <string name="profile_request_follow">Запросити підписку</string>
     <string name="profile_follows_you">Ваш підписник</string>
+    <string name="profile_follow_request_note_placeholder">Додайте примітку для %1$s (опціонально)</string>
+
     <string name="favorite_staff">Персонал</string>
     <string name="favorite_studios">Студії</string>
 

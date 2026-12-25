@@ -159,11 +159,17 @@ class ProfileViewModel @Inject constructor(
 
     fun toggleFollow(
         userId: Int,
+        note: String?,
         isFollowing: Boolean,
         isFollowRequested: Boolean
     ) {
         viewModelScope.launch {
-            userRepository.toggleFollow(userId, isFollowing, isFollowRequested).let { result ->
+            userRepository.toggleFollow(
+                userId = userId,
+                note = note,
+                isFollowing = isFollowing,
+                isFollowRequested = isFollowRequested
+            ).let { result ->
                 if(result is DataResult.Success) {
                     mutableUiState.update { state ->
                         state.copy(
