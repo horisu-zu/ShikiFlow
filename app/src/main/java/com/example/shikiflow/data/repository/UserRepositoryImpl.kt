@@ -242,4 +242,11 @@ class UserRepositoryImpl @Inject constructor(
     ): DataResult<Map<MediaType, List<String>>> = withSourceSuspend(dataSource) { dataSource ->
         dataSource.updateCustomLists(customLists)
     }
+
+    override suspend fun deleteCustomList(
+        mediaType: MediaType,
+        listName: String
+    ): DataResult<Boolean> = withSourceSuspend(dataSource) { dataSource ->
+        dataSource.deleteCustomList(mediaType, listName)
+    }
 }

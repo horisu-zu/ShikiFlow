@@ -119,4 +119,9 @@ interface UserRepository {
     suspend fun updateCustomLists(
         customLists: Map<MediaType, List<String>>
     ): DataResult<Map<MediaType, List<String>>>
+
+    suspend fun deleteCustomList(
+        mediaType: MediaType,
+        listName: String
+    ): DataResult<Boolean>
 }

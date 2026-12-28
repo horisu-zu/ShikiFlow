@@ -60,6 +60,7 @@ interface SettingsRepository {
     suspend fun savePreferredTitleType(preferredType: PreferredTitleType)
     suspend fun saveScoreFormat(scoreFormat: ScoreFormat)
     suspend fun saveCustomLists(lists: Map<MediaType, List<String>>)
+    suspend fun deleteCustomList(mediaType: MediaType, listName: String)
     suspend fun saveNotificationPreferences(preferences: Map<NotificationType, Boolean>)
     suspend fun saveNotificationTimestamp(instant: Instant)
 

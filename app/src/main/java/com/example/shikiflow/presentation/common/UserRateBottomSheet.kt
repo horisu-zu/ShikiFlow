@@ -153,6 +153,7 @@ fun UserRateBottomSheet(
         onDismissRequest = { onDismiss() }
     ) {
         val horizontalPadding = 16.dp
+
         (LocalView.current.parent as? DialogWindowProvider)?.window?.let { window ->
             LaunchedEffect(Unit) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -160,6 +161,7 @@ fun UserRateBottomSheet(
                 }
             }
         }
+
         Column(
             modifier = Modifier.padding(horizontal = horizontalPadding, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Top)
@@ -388,7 +390,7 @@ private fun CustomListsComponent(
                             modifier = Modifier.size(FilterChipDefaults.IconSize)
                         )
                     },
-                    values = userCustomLists,
+                    values = userCustomLists.filterNot { it in fullLists },
                     selectedValue = null,
                     onValueSelected = { onListChange(it) },
                     itemLabel = { listName -> listName }
@@ -446,7 +448,7 @@ private fun CustomListsComponent(
                                 modifier = Modifier.size(FilterChipDefaults.IconSize)
                             )
                         },
-                        values = userCustomLists,
+                        values = userCustomLists.filterNot { it in fullLists },
                         selectedValue = null,
                         onValueSelected = { onListChange(it) },
                         itemLabel = { listName -> listName }

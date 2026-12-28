@@ -35,6 +35,7 @@ import com.materialkolor.PaletteStyle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.json.Json
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.collections.component1
@@ -54,8 +55,8 @@ class SettingsRepositoryImpl @Inject constructor(
         private fun userNickname(authType: AuthType) = stringPreferencesKey("${authType}user_nickname")
         private fun userBanner(authType: AuthType) = stringPreferencesKey("${authType}user_banner")
         private fun userScoreFormat(authType: AuthType) = stringPreferencesKey("${authType}_score_format")
-        private fun userCustomAnimeLists(authType: AuthType) = stringSetPreferencesKey("${authType}_anime_lists")
-        private fun userCustomMangaLists(authType: AuthType) = stringSetPreferencesKey("${authType}_manga_lists")
+        private fun userCustomAnimeLists(authType: AuthType) = stringPreferencesKey("${authType}_custom_anime_lists")
+        private fun userCustomMangaLists(authType: AuthType) = stringPreferencesKey("${authType}_custom_manga_lists")
         private fun userUnreadNotificationsCount(authType: AuthType) = intPreferencesKey("${authType}_unread_notifications_count")
         private fun userDisabledNotificationTypes(authType: AuthType) = stringSetPreferencesKey("${authType}_disabled_notification_types")
         private fun userLastNotificationTimestamp(authType: AuthType) = longPreferencesKey("${authType}_last_notification_timestamp")
@@ -125,10 +126,10 @@ class SettingsRepositoryImpl @Inject constructor(
                 } ?: ScoreFormat.POINT_10,
                 customLists = buildMap {
                     preferences[userCustomAnimeLists(currentAuthType)]?.let { animeLists ->
-                        put(MediaType.ANIME, animeLists.toList())
+                        put(MediaType.ANIME, Json.decodeFromString<List<String>>(animeLists))
                     }
                     preferences[userCustomMangaLists(currentAuthType)]?.let { mangaLists ->
-                        put(MediaType.MANGA, mangaLists.toList())
+                        put(MediaType.MANGA, Json.decodeFromString<List<String>>(mangaLists))
                     }
                 },
                 notificationPreferences = NotificationType.entries.associateWith { type ->
@@ -272,10 +273,10 @@ class SettingsRepositoryImpl @Inject constructor(
                 preferences[userBanner(authType)] = profileBannerUrl
             }
             preferences[userScoreFormat(authType)] = user.scoreFormat.name
-            user.customLists.forEach { (mediaType, lists) ->
+            user.customLists.forEach { [mediaType, lists] ->
                 when (mediaType) {
-                    MediaType.ANIME -> preferences[userCustomAnimeLists(authType)] = lists.toSet()
-                    MediaType.MANGA -> preferences[userCustomMangaLists(authType)] = lists.toSet()
+                    MediaType.ANIME -> preferences[userCustomAnimeLists(authType)] = Json.encodeToString(lists.distinct())
+                    MediaType.MANGA -> preferences[userCustomMangaLists(authType)] = Json.encodeToString(lists.distinct())
                 }
             }
             if (user.notificationPreferences.isNotEmpty()) {
@@ -427,15 +428,38 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun saveCustomLists(lists: Map<MediaType, List<String>>) {
         dataStore.edit { preferences ->
-            lists.forEach { (mediaType, lists) ->
-                val currentAuthType = preferences[AUTH_TYPE]?.let { authType ->
-                    AuthType.valueOf(authType)
-                } ?: AuthType.ANILIST
+            val currentAuthType = preferences[AUTH_TYPE]
+                ?.let(AuthType::valueOf)
+                ?: AuthType.ANILIST
 
-                when (mediaType) {
-                    MediaType.ANIME -> preferences[userCustomAnimeLists(currentAuthType)] = lists.toSet()
-                    MediaType.MANGA -> preferences[userCustomMangaLists(currentAuthType)] = lists.toSet()
+            lists.forEach { [mediaType, lists] ->
+                val key = when (mediaType) {
+                    MediaType.ANIME -> userCustomAnimeLists(currentAuthType)
+                    MediaType.MANGA -> userCustomMangaLists(currentAuthType)
                 }
+
+                preferences[key] = Json.encodeToString(lists.distinct())
+            }
+        }
+    }
+
+    override suspend fun deleteCustomList(
+        mediaType: MediaType,
+        listName: String
+    ) {
+        dataStore.edit { preferences ->
+            val currentAuthType = preferences[AUTH_TYPE]
+                ?.let(AuthType::valueOf)
+                ?: AuthType.ANILIST
+
+            val key = when (mediaType) {
+                MediaType.ANIME -> userCustomAnimeLists(currentAuthType)
+                MediaType.MANGA -> userCustomMangaLists(currentAuthType)
+            }
+
+            preferences[key]?.let { json ->
+                val names = Json.decodeFromString<List<String>>(json)
+                preferences[key] = Json.encodeToString(names - listName)
             }
         }
     }

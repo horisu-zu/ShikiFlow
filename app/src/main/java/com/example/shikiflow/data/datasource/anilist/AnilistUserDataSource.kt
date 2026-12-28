@@ -11,6 +11,7 @@ import com.example.graphql.anilist.ApproveFollowRequestMutation
 import com.example.graphql.anilist.CancelFollowRequestMutation
 import com.example.graphql.anilist.CurrentUserQuery
 import com.example.graphql.anilist.DeclineFollowRequestMutation
+import com.example.graphql.anilist.DeleteCustomListMutation
 import com.example.graphql.anilist.ShortUserRateQuery
 import com.example.graphql.anilist.ToggleFavoriteMutation
 import com.example.graphql.anilist.ToggleFollowMutation
@@ -814,6 +815,24 @@ class AnilistUserDataSource @Inject constructor(
                         put(MediaType.MANGA, mangaLists)
                     }
                 }
+            }
+
+        return response
+    }
+
+    override suspend fun deleteCustomList(
+        mediaType: MediaType,
+        listName: String
+    ): DataResult<Boolean> {
+        val deleteCustomListMutation = DeleteCustomListMutation(
+            customList = listName,
+            mediaType = mediaType.toAnilistType()
+        )
+
+        val response = apolloClient.mutation(deleteCustomListMutation)
+            .execute()
+            .asDataResult { data ->
+                data.DeleteCustomList?.deleted ?: error("Error deleting Custom List")
             }
 
         return response

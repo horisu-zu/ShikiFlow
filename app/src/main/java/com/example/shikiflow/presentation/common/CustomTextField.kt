@@ -24,10 +24,12 @@ fun CustomTextField(
     lineLimits: TextFieldLineLimits = TextFieldLineLimits.SingleLine,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     inputTransformation: InputTransformation? = null,
+    enabled: Boolean = true,
     placeholder: @Composable () -> Unit
 ) {
     BasicTextField(
         state = textFieldState,
+        enabled = enabled,
         textStyle = textStyle,
         cursorBrush = cursorBrush,
         lineLimits = lineLimits,

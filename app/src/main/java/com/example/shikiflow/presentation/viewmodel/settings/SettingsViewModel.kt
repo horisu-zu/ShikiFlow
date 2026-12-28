@@ -195,6 +195,16 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun deleteCustomList(mediaType: MediaType, listName: String) {
+        viewModelScope.launch {
+            userRepository.deleteCustomList(mediaType, listName).let { result ->
+                if (result is DataResult.Success) {
+                    settingsRepository.deleteCustomList(mediaType, listName)
+                }
+            }
+        }
+    }
+
     fun updateNotificationPreferences(preferences: Map<NotificationType, Boolean>) {
         viewModelScope.launch {
             userRepository.setUserSettings(notificationPreferences = preferences)

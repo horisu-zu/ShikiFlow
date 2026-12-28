@@ -534,7 +534,7 @@ fun SettingsScreen(
 
         if (showCustomListsBottomSheet) {
             val customMediaLists = remember(settingsState.userSettings.customLists) {
-                settingsState.userSettings.customLists.mapValues { (_, value) ->
+                settingsState.userSettings.customLists.mapValues { [_, value] ->
                     value.map { CustomList(listName = it) }
                 }
             }
@@ -544,7 +544,10 @@ fun SettingsScreen(
                 onSave = { lists ->
                     settingsViewModel.updateCustomLists(lists)
                 },
-                onDismiss = { showCustomListsBottomSheet = false }
+                onDismiss = { showCustomListsBottomSheet = false },
+                onDeleteCustomList = { mediaType, listName ->
+                    settingsViewModel.deleteCustomList(mediaType, listName)
+                }
             )
         }
 

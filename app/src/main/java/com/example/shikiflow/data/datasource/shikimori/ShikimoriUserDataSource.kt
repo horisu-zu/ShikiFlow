@@ -389,4 +389,11 @@ class ShikimoriUserDataSource @Inject constructor(
     override suspend fun updateCustomLists(customLists: Map<MediaType, List<String>>): DataResult<Map<MediaType, List<String>>> {
         TODO("AniList API only")
     }
+
+    override suspend fun deleteCustomList(
+        mediaType: MediaType,
+        listName: String
+    ): DataResult<Boolean> {
+        TODO("AniList API only")
+    }
 }
