@@ -132,7 +132,10 @@
     <string name="settings_custom_lists_label">Custom Lists</string>
     <string name="settings_custom_lists_placeholder">Custom List Name…</string>
     <string name="settings_custom_lists_delete_label">
-        Delete the custom list "%1$s"? Its entries stay on your list, only this custom list is removed
+        Delete the selected custom list? Its entries stay on your list, only this custom list is removed
+    </string>
+    <string name="settings_custom_lists_note">
+        Renaming and reordering custom lists at the same time is not supported due to the AniList API constraints
     </string>
 
     <string name="settings_resync_tracks_label">Resync Tracks</string>

@@ -126,9 +126,10 @@
     <string name="settings_log_out">Вийти з аккаунту</string>
     <string name="settings_lists_label">Списки</string>
 
-    <string name="settings_custom_lists_label">Власні списки</string>
-    <string name="settings_custom_lists_placeholder">Назва власного списку…</string>
-    <string name="settings_custom_lists_delete_label">Видалити власний список \"%1$s\"? Усі записи залишаться в вашому списку, тільки власний список буде видалено</string>
+    <string name="settings_custom_lists_label">Користувацькі списки</string>
+    <string name="settings_custom_lists_placeholder">Назва користувацького списку…</string>
+    <string name="settings_custom_lists_delete_label">Видалити обраний користувцький список? Усі записи залишаться в вашому списку, тільки власний список буде видалено</string>
+    <string name="settings_custom_lists_note">Одночасне перейменування та зміна порядку елементів у користувацьких списках не підтримується через обмеження AniList API</string>
 
     <string name="settings_resync_tracks_label">Синхронізувати медіа</string>
     <string name="settings_resync_tracks_value">Натисніть, щоб здійснити синхронізацію відтсежуваного медіа</string>

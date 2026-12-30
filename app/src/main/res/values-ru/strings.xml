@@ -127,9 +127,10 @@
     <string name="settings_log_out">Выйти из аккаунта</string>
     <string name="settings_lists_label">Списки</string>
 
-    <string name="settings_custom_lists_label">Ручные списки</string>
-    <string name="settings_custom_lists_placeholder">Название ручного списка…</string>
-    <string name="settings_custom_lists_delete_label">Удалить ручной список \"%1$s\"? Все записи останутся в вашем списке, только ручной список будет удалён</string>
+    <string name="settings_custom_lists_label">Пользовательские списки</string>
+    <string name="settings_custom_lists_placeholder">Название пользовательского списка…</string>
+    <string name="settings_custom_lists_delete_label">Удалить выбранный пользовательский список? Все записи останутся в вашем списке, только пользовательский список будет удалён</string>
+    <string name="settings_custom_lists_note">Одновременное переименование и изменение порядка элементов в пользовательских списках не поддерживается из-за ограничений AniList API</string>
 
     <string name="settings_resync_tracks_label">Синхронизировать медиа</string>
     <string name="settings_resync_tracks_value">Нажмите, чтобы синхронизировать отслеживаемое медиа</string>

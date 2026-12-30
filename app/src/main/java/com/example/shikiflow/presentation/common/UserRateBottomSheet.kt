@@ -368,7 +368,7 @@ private fun CustomListsComponent(
                 contentAlignment = Alignment.CenterStart
             ) {
                 Text(
-                    text = "Custom Lists",
+                    text = stringResource(R.string.settings_custom_lists_label),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

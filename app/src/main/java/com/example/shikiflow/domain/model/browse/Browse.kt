@@ -50,7 +50,6 @@ sealed interface BrowseType {
 
         override val status: MediaStatus?
             get() = when(this) {
-                POPULAR_THIS_SEASON,
                 ONGOING -> MediaStatus.ONGOING
                 UPCOMING_NEXT_SEASON,
                 NEWLY_ANNOUNCED -> MediaStatus.ANNOUNCED
